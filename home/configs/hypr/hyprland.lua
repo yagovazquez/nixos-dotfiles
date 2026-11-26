@@ -37,7 +37,7 @@ end)
 -- hl.env("XCURSOR_SIZE", "24")
 -- hl.env("HYPRCURSOR_SIZE", "24")
 hl.env("XCURSOR_THEME", "Apple-X-Cursor")
-hl.env("XCURSOR_SIZE", "22")
+hl.env("XCURSOR_SIZE", "__CURSOR_SIZE__")
 
 ---------------------
 --- LOOK AND FEEL ---

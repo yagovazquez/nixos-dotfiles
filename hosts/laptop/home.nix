@@ -35,6 +35,9 @@
   # Start Sunshine on the PC before opening Moonlight (hosts/pc/remote.nix).
   programs.zsh.shellAliases.empezar = "ssh pc start-sunshine";
 
+  # Cursor a bit bigger than the shared default (22) on the new 1920x1080 panel.
+  my.hyprland.cursorSize = 24;
+
   # Spliced into home/configs/hypr/hyprland.lua in place of __MONITORS__.
   my.hyprland.monitors = ''
     -- 1920x1080 on 14" is ~157 DPI: scale 1.25 gives a 1536x864 logical desktop at
