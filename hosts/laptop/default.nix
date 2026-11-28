@@ -16,6 +16,10 @@
   hardware.graphics.extraPackages = [ pkgs.intel-media-driver ];
   environment.sessionVariables.LIBVA_DRIVER_NAME = "iHD";
 
+  # BIOS/EC firmware updates from LVFS (fwupdmgr). Added 2026-11 to try a
+  # newer BIOS for the internal battery (BAT0) staying at "Not charging".
+  services.fwupd.enable = true;
+
   # For the ESP32 usage
   services.udev.packages = with pkgs; [ platformio-core.udev ];
 
