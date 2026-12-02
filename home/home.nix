@@ -42,7 +42,7 @@
     discord
     wl-clipboard
     telegram-desktop
-    obsidian             #note taking
+    unstablePkgs.obsidian #note taking
     anki-bin             #flash cards
     # new location until nixpkgs catches up upstream.
     ((vscode.override { useVSCodeRipgrep = true; }).overrideAttrs (old: {
