@@ -1,5 +1,6 @@
 # PC ONLY: remote access from the laptop, only through Tailscale.
 # - SSH (`ssh pc`): a terminal.
+# - nix.sshServe: the laptop compiles here (remote builder).
 # - Sunshine: streams the desktop/games; the laptop watches with Moonlight.
 { pkgs, ... }:
 
@@ -12,8 +13,22 @@
       PasswordAuthentication = false;
       KbdInteractiveAuthentication = false;
       PermitRootLogin = "no";
-      AllowUsers = [ "agallas" ];
+      AllowUsers = [ "agallas" "nix-ssh" ];
     };
+  };
+
+  # Remote builder for the laptop (its side: hosts/laptop/remote-builder.nix).
+  # The nix-ssh user can only run `nix-daemon --stdio` (no shell), and only
+  # with the laptop nix-daemon's key. Trusted, so it may build and copy
+  # unsigned results back.
+  nix.sshServe = {
+    enable = true;
+    protocol = "ssh-ng";
+    write = true;
+    trusted = true;
+    keys = [
+      "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIAz7rqd/C5sq41VmfpGzkTVolNUb3zEealMm8I2jJFIP laptop-builder"
+    ];
   };
 
   # The laptop's key (its ~/.ssh/id_ed25519.pub). Public keys are safe to commit.

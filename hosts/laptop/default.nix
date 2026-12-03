@@ -4,6 +4,7 @@
 {
   imports = [
     ./hardware-configuration.nix
+    ./remote-builder.nix
   ];
 
   # Laptop-only home-manager bits (monitors, battery in waybar, ...).
