@@ -13,6 +13,12 @@
   # CPU in performance mode while it runs.
   programs.gamemode.enable = true;
 
+  # Spanish ISPs block Cloudflare IPs during LaLiga matches; the Plutonium
+  # updater's CDN (cdn.plutoniummod.com) falls on them and fails with
+  # "Connection timed out". Pin it to a Cloudflare IP that isn't blocked.
+  # Remove this if Plutonium moves its CDN off Cloudflare.
+  # # # networking.hosts."104.26.15.172" = [ "cdn.plutoniummod.com" ];
+
   # Run AppImages directly (double-click, or ./game.AppImage).
   programs.appimage = {
     enable = true;
