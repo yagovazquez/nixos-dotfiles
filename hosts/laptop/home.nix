@@ -2,6 +2,8 @@
 { pkgs, ... }:
 
 {
+  imports = [ ./power.nix ];
+
   # Release of the first home-manager install on this machine. Never change it.
   home.stateVersion = "25.05";
 
@@ -51,6 +53,8 @@
     -- format is switched to "Sin escala"/unscaled.
   '';
 
-  # Only a laptop has a battery and a backlight to show.
-  programs.waybar.settings.mainBar."modules-right" = [ "battery#internal" "battery#external" "backlight" "pulseaudio" "network" ];
+  # Only a laptop has a battery, a power profile and a backlight to show
+  # (custom/battery and custom/power-profile come from ./power.nix).
+  programs.waybar.settings.mainBar."modules-left" = [ "hyprland/workspaces" "cpu" "memory" "custom/timer" "custom/power-profile" ];
+  programs.waybar.settings.mainBar."modules-right" = [ "custom/battery" "backlight" "pulseaudio" "network" ];
 }

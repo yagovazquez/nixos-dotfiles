@@ -20,6 +20,20 @@
   # newer BIOS for the internal battery (BAT0) staying at "Not charging".
   services.fwupd.enable = true;
 
+  # TLP: battery care + power profiles (performance on AC, balanced on battery).
+  # Charge only below 75% and stop at 80% on both packs, so a docked laptop
+  # doesn't sit at 100% (high cell voltage is what ages lithium the most).
+  # `maxcharge` / `normalcharge` (hosts/laptop/power.nix) lift / restore this.
+  services.tlp = {
+    enable = true;
+    settings = {
+      START_CHARGE_THRESH_BAT0 = 75;
+      STOP_CHARGE_THRESH_BAT0 = 80;
+      START_CHARGE_THRESH_BAT1 = 75;
+      STOP_CHARGE_THRESH_BAT1 = 80;
+    };
+  };
+
   # For the ESP32 usage
   services.udev.packages = with pkgs; [ platformio-core.udev ];
 
