@@ -24,7 +24,7 @@
   # --- Sunshine (game streaming host) ---
   # CUDA is built only for the GTX 1060's compute capability (6.1, Pascal):
   # nixpkgs' default list starts at 7.5 and leaves Pascal out. Stay on the
-  # default cudaPackages (12.9): CUDA 13 dropped Pascal.
+  # cudaPackages 12.9 (pinned below): CUDA 13 dropped Pascal.
   nixpkgs.config.cudaCapabilities = [ "6.1" ];
 
   services.sunshine = {
@@ -32,7 +32,11 @@
     # With CUDA, NVENC encodes the captured frames straight from video
     # memory. Without it Sunshine copies each frame GPU -> RAM -> GPU
     # (~1.5 CPU cores at 1080p60).
-    package = pkgs.sunshine.override { cudaSupport = true; };
+    package = pkgs.sunshine.override {
+      cudaSupport = true;
+      # Since 26.11 the default cudaPackages is 13.x, which dropped Pascal.
+      cudaPackages = pkgs.cudaPackages_12_9;
+    };
     # Ports stay closed on the LAN, opened on tailscale0 below.
     openFirewall = false;
     # Off: it's only for KMS capture, and wlroots screencopy works here.

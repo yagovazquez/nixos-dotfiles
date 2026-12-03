@@ -2,7 +2,7 @@
 { config, pkgs, lib, ... }:
 
 let
-  py = pkgs.python312;
+  py = pkgs.python3;
   pyEnv = py.withPackages (pypkgs: with pypkgs; [
     notebook
     numpy

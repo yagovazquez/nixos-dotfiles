@@ -9,7 +9,7 @@ in
     # Color theme comes from stylix.targets.rofi (see home/theme.nix).
     # Layout/sizing below restores what the old tokyonight-moon.rasi theme
     # set (stylix's rofi target only supplies colors, not layout).
-    extraConfig = {
+    settings = {
       modi = "drun,run,window";
       show-icons = true;
       "drun-display-format" = "{name}";

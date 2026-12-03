@@ -3,14 +3,14 @@
   description = "flake duro";
 
   inputs = {
-    nixpkgs.url = "nixpkgs/nixos-26.05";
+    nixpkgs.url = "nixpkgs/nixos-26.11";
 
     # Tracks latest upstream releases, used only for fast-moving packages
     # (e.g. code-cursor) that lag too far behind on the stable channel.
     nixpkgs-unstable.url = "nixpkgs/nixpkgs-unstable";
 
     home-manager = {
-      url = "github:nix-community/home-manager/release-26.05";
+      url = "github:nix-community/home-manager/release-26.11";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
