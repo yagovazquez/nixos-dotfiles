@@ -1,9 +1,9 @@
 [opener]
 zathura = [
-  { run = 'zathura "$@"', orphan = true, desc = "Zathura" }
+  { run = 'zathura %s', orphan = true, desc = "Zathura" }
 ]
 viewnior = [
-  { run = 'viewnior "$@"', orphan = true, desc = "Viewnior" }
+  { run = 'viewnior %s', orphan = true, desc = "Viewnior" }
 ]
 
 [open]
