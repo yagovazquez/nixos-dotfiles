@@ -27,6 +27,7 @@
 
   # Programs
   home.packages = with pkgs; [
+    zip
 	  unstablePkgs.antigravity-cli
     unstablePkgs.claude-code # stable channel lags upstream releases
 	  waybar
