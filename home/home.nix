@@ -14,6 +14,7 @@
     ./programs/firefox.nix
     ./programs/git.nix
     ./programs/zathura.nix
+    ./programs/sioyek.nix
     ./programs/ghostty.nix
     ./programs/gtk.nix
     ./programs/qutebrowser.nix

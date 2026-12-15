@@ -1,4 +1,7 @@
 [opener]
+sioyek = [
+  { run = 'sioyek %s', orphan = true, desc = "Sioyek" }
+]
 zathura = [
   { run = 'zathura %s', orphan = true, desc = "Zathura" }
 ]
@@ -8,6 +11,6 @@ viewnior = [
 
 [open]
 prepend_rules = [
-  { mime = "application/pdf", use = "zathura" },
+  { mime = "application/pdf", use = [ "sioyek", "zathura" ] },
   { mime = "image/*", use = "viewnior" }
 ]
