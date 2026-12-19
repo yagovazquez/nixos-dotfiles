@@ -20,6 +20,7 @@
     ./programs/qutebrowser.nix
     ./programs/rofi.nix
     ./programs/mako.nix
+    ./programs/syncthing.nix
     ./programs/waybar.nix
     ./programs/languages/python.nix
     ./programs/languages/latex.nix

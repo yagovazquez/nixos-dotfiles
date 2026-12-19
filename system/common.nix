@@ -23,6 +23,8 @@
   # Private network between my machines (laptop <-> PC), from anywhere.
   # One-time per machine: `sudo tailscale up`, then log in.
   services.tailscale.enable = true;
+  # Syncthing (home/programs/syncthing.nix) talks laptop <-> PC over Tailscale only.
+  networking.firewall.interfaces."tailscale0".allowedTCPPorts = [ 22000 ];
 
   # Enable bluetooth
   hardware.bluetooth.enable = true;
