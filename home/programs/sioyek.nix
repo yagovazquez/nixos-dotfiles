@@ -58,6 +58,7 @@ in
       link_highlight_color = rgb "base0D";
       synctex_highlight_color = rgb "base0E";
       visual_mark_color = "${rgb "base02"} 0.3";
+      ruler_mode = "1";
     };
   };
 }
