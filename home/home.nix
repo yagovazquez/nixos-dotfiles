@@ -62,6 +62,7 @@
     mpv
     rofi
     obs-studio			 # screen recorder
+    unstablePkgs.kdePackages.kdenlive # video editor (bowling-math); unstable = same 26.12 as the project flake
 
     # File manager and tools
     yazi
