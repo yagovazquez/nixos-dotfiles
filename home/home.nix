@@ -29,6 +29,8 @@
 
   # Programs
   home.packages = with pkgs; [
+    logseq
+    trelby
     zip
 	  unstablePkgs.antigravity-cli
     unstablePkgs.claude-code # stable channel lags upstream releases
