@@ -47,10 +47,6 @@
     -- centred above it at x = (1536 - 1920) / 2 = -192.
     hl.monitor({ output = "eDP-1", mode = "1920x1080@60", position = "0x0", scale = "1.25" })
     hl.monitor({ output = "desc:AOC 24G2W1G4 0x00009CC8", mode = "preferred", position = "-192x-1080", scale = "1" })
-    -- TV Philips: its EDID prefers 1080p@50 (EU), force 60 Hz for smoother output.
-    -- The TV overscans (crops the edges); `reserved` keeps windows/waybar inside the
-    -- visible area (measured with a test pattern). Set to 0 if the TV's picture
-    -- format is switched to "Sin escala"/unscaled.
   '';
 
   # Only a laptop has a battery, a power profile and a backlight to show

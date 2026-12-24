@@ -21,5 +21,5 @@ in
 
   # Login screen: F3 picks the session; the last one picked is remembered.
   services.greetd.settings.default_session.command =
-    "tuigreet --remember --remember-session --time --sessions ${sessions} --session-wrapper dbus-run-session";
+    "tuigreet --remember --remember-session --time --sessions ${sessions}";
 }

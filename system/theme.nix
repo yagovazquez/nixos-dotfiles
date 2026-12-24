@@ -131,16 +131,8 @@ in
   stylix.enable = true;
   stylix.polarity = "dark";
 
-  # stylix tracks our nixpkgs (nixos-26.05) via `inputs.nixpkgs.follows`,
-  # which is ahead of what stylix's maintainers have verified. We already
-  # found and worked around the real incompatibilities this causes (see the
-  # disabledModules list in flake.nix), so this check is just noise now.
-  stylix.enableReleaseChecks = false;
-
-  # Only enable system-level targets explicitly: some of stylix's
-  # auto-enabled ones (e.g. regreet) reference options that don't exist on
-  # this nixpkgs release and fail to evaluate. Home-manager app targets are
-  # set explicitly in home/theme.nix regardless of this.
+  # Only the TTY colors are wanted at system level. Home-manager app targets
+  # are set in home/theme.nix.
   stylix.autoEnable = false;
   stylix.targets.console.enable = true;
 

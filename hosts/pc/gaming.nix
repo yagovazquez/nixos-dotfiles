@@ -12,6 +12,8 @@
   # Add `gamemoderun %command%` to a game's Steam launch options to put the
   # CPU in performance mode while it runs.
   programs.gamemode.enable = true;
+  # Its polkit rule only lets this group change the CPU governor.
+  users.users.agallas.extraGroups = [ "gamemode" ];
 
   # Spanish ISPs block Cloudflare IPs during LaLiga matches; the Plutonium
   # updater's CDN (cdn.plutoniummod.com) falls on them and fails with

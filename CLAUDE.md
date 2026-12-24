@@ -32,7 +32,7 @@ Never change a `stateVersion`. `hardware-configuration.nix` files are generated;
   - `--[[__MONITORS__]]` comes from the per-host option `my.hyprland.monitors`;
   - `__KB_LAYOUT__` comes from `osConfig.services.xserver.xkb.layout`.
 - **Live-edited configs** are linked straight to this repo with `mkOutOfStoreSymlink`, so edits apply without a rebuild: nvim, vis, `hyprpaper.conf`, `hosts/pc/labwc/*`. This is why the repo has to be at `~/nix-config`.
-- **Theme**: stylix with a base16 scheme. The switch is `variant` in `system/theme.nix`. `flake.nix` disables most of stylix's NixOS targets on purpose.
+- **Theme**: stylix with a base16 scheme. The switch is `variant` in `system/theme.nix`. Stylix follows the same release branch as nixpkgs; bump them together.
 - **Login**: greetd + tuigreet. On the PC, F3 picks Hyprland or labwc, a light floating session for gaming that exists only on the PC.
 - **PC GPU**: Pascal needs `nvidiaPackages.legacy_580` with `open = false`, because the default 595+ driver dropped Pascal. Don't "upgrade" this, and don't switch to `linuxPackages_latest`.
   For the same reason Sunshine pins `cudaPackages_12_9` (`hosts/pc/remote.nix`): CUDA 13 dropped Pascal too.

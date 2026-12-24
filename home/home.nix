@@ -20,6 +20,7 @@
     ./programs/qutebrowser.nix
     ./programs/rofi.nix
     ./programs/mako.nix
+    ./programs/polkit-agent.nix
     ./programs/syncthing.nix
     ./programs/waybar.nix
     ./programs/languages/python.nix
@@ -46,13 +47,7 @@
     telegram-desktop
     unstablePkgs.obsidian #note taking
     anki-bin             #flash cards
-    # new location until nixpkgs catches up upstream.
-    ((vscode.override { useVSCodeRipgrep = true; }).overrideAttrs (old: {
-      postPatch = builtins.replaceStrings
-        [ "node_modules/@vscode/ripgrep/bin/rg" ]
-        [ "node_modules/@vscode/ripgrep-universal/bin/linux-x64/rg" ]
-        old.postPatch;
-    }))
+    vscode
     unstablePkgs.code-cursor # ai editor (from nixpkgs-unstable, stable channel lags upstream releases)
     gimp	inkscape		 # image edition
     viewnior
@@ -83,6 +78,7 @@
 
     # hardware control
     brightnessctl pamixer
+    playerctl # media keys (configs/hypr/hyprland.lua)
   ];
 
   home.sessionVariables = {

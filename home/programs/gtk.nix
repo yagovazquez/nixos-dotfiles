@@ -2,8 +2,7 @@
 
 {
   home.packages = with pkgs; [
-    thunar
-    gvfs                 # trash, mounts, remote files in Thunar
+    thunar               # trash and mounts need services.gvfs (system/desktop.nix)
     adwaita-icon-theme   # NineIcons inherits from Adwaita; required for Thunar icons
   ];
 
