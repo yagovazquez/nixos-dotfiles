@@ -146,17 +146,24 @@ require("lazy").setup({
   },
 
   -- Treesitter (syntax/indent/highlight)
-  { "nvim-treesitter/nvim-treesitter", branch = "master", build = ":TSUpdate",
+  -- `main` branch: the frozen `master` branch breaks on nvim 0.12. Main has no
+  -- configs.setup: parsers are installed explicitly, and highlight/indent are
+  -- switched on per buffer in the FileType autocmd below. Must not lazy-load.
+  { "nvim-treesitter/nvim-treesitter", branch = "main", lazy = false, build = ":TSUpdate",
     config = function()
-      local parser_config = require("nvim-treesitter.parsers").get_parser_configs()
-      parser_config.baml = {
-        install_info = {
-          url = "https://github.com/BoundaryML/baml-treesitter",
-          files = { "src/parser.c" },
-          branch = "main",
-        },
-        filetype = "baml",
-      }
+      -- Custom parser: re-registered on every :TSUpdate (main's mechanism)
+      local function register_baml()
+        require("nvim-treesitter.parsers").baml = {
+          install_info = {
+            url = "https://github.com/BoundaryML/baml-treesitter",
+            branch = "main",
+            queries = "queries",
+          },
+        }
+      end
+      register_baml()
+      vim.api.nvim_create_autocmd("User", { pattern = "TSUpdate", callback = register_baml })
+
       vim.filetype.add({
         extension = {
           baml = "baml",
@@ -166,18 +173,41 @@ require("lazy").setup({
         },
       })
 
-      require("nvim-treesitter.configs").setup({
-        ensure_installed = { "lua", "vim", "bash", "python", "json", "markdown", "r",
-        "rnoweb", "yaml", "ocaml", "ocaml_interface", "jinja", "baml", "c", "cpp",
-        "latex", "bibtex", "nasm", "asm" },
-        -- VimTeX owns LaTeX syntax; treesitter highlight fights it on .tex buffers
-        highlight = {
-          enable = true,
-          disable = { "latex" },
-        },
-        indent = { enable = true },
+      -- No-op for parsers already installed; installs missing ones async
+      require("nvim-treesitter").install({ "lua", "vim", "bash", "python", "json", "markdown",
+        "markdown_inline", "html", "r", "rnoweb", "yaml", "ocaml", "ocaml_interface", "jinja",
+        "baml", "c", "cpp", "latex", "bibtex", "nasm", "asm" })
+
+      vim.api.nvim_create_autocmd("FileType", {
+        group = vim.api.nvim_create_augroup("treesitter_start", { clear = true }),
+        callback = function(ev)
+          -- VimTeX owns LaTeX syntax; treesitter highlight fights it on .tex buffers
+          if ev.match == "tex" or ev.match == "latex" then return end
+          local lang = vim.treesitter.language.get_lang(ev.match) or ev.match
+          -- pcall: filetypes without an installed parser are skipped silently
+          if not pcall(vim.treesitter.start, ev.buf, lang) then return end
+          if vim.treesitter.query.get(lang, "indents") then
+            vim.bo[ev.buf].indentexpr = "v:lua.require'nvim-treesitter'.indentexpr()"
+          end
+        end,
       })
     end
+  },
+
+  -- Markdown: render headings, code blocks, tables, lists, checkboxes and
+  -- callouts in-buffer. Raw syntax comes back on the cursor line (and in
+  -- insert mode) so editing stays normal. Toggle with <leader>m.
+  { "MeanderingProgrammer/render-markdown.nvim",
+    ft = { "markdown" },
+    dependencies = { "nvim-treesitter/nvim-treesitter", "nvim-tree/nvim-web-devicons" },
+    opts = {
+      completions = { lsp = { enabled = true } },
+      -- needs utftex/latex2text + the latex parser, neither installed
+      latex = { enabled = false },
+    },
+    keys = {
+      { "<leader>m", "<cmd>RenderMarkdown toggle<cr>", ft = "markdown", desc = "Toggle markdown render" },
+    },
   },
 
   -- Telescope (finder)
