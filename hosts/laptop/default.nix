@@ -17,6 +17,10 @@
   hardware.graphics.extraPackages = [ pkgs.intel-media-driver ];
   environment.sessionVariables.LIBVA_DRIVER_NAME = "iHD";
 
+  # GTK >= 4.20 on Wayland leaves dead keys to an input method (ibus/fcitx).
+  # None runs here, so use the built-in one; otherwise no accents in ghostty.
+  environment.sessionVariables.GTK_IM_MODULE = "simple";
+
   # BIOS/EC firmware updates from LVFS (fwupdmgr). Added 2026-11 to try a
   # newer BIOS for the internal battery (BAT0) staying at "Not charging".
   services.fwupd.enable = true;
