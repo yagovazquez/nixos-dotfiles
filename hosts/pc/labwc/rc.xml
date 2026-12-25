@@ -19,7 +19,7 @@
 
   <keyboard>
     <!-- Same keys as Hyprland where it makes sense -->
-    <keybind key="W-Return"><action name="Execute" command="ghostty" /></keybind>
+    <keybind key="W-Return"><action name="Execute" command="kitty" /></keybind>
     <keybind key="W-p"><action name="Execute" command="rofi -show drun" /></keybind>
     <keybind key="W-f"><action name="Execute" command="firefox" /></keybind>
     <keybind key="W-S-f"><action name="Execute" command="thunar" /></keybind>

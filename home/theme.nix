@@ -28,6 +28,7 @@ in
     # It's themed directly instead, via the env vars below.
     neovim.enable = false;
 
+    kitty.enable = true;
     ghostty.enable = true;
     # Waybar keeps its original hand-written look (colors + no active-
     # workspace underline); it's themed by hand in home/programs/waybar.nix

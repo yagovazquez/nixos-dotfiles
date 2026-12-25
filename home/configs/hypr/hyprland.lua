@@ -12,7 +12,7 @@
 ---------------------
 --- MY PROGRAMS ---
 ---------------------
-local terminal = "ghostty"
+local terminal = "kitty"
 local fileManager = "thunar"
 local fileManagerTerminal = "kitty yazi"
 local menu = "rofi -show drun"
@@ -120,7 +120,7 @@ hl.device({
 hl.window_rule({
     name = "kitty_opacity",
     match = { class = "^(kitty)$" },
-    opacity = "1.0 0.8",
+    opacity = "1.0 override 0.9 override",
 })
 
 hl.window_rule({

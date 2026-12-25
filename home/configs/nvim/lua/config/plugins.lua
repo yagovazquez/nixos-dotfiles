@@ -17,7 +17,7 @@ require("lazy").setup({
       -- Blend them into the body instead, and make the cursor's own line
       -- number stand out (the one thing that *should* grab attention).
       local hi = vim.api.nvim_set_hl
-      -- Drop the explicit RGB background on the editor body so Ghostty's
+      -- Drop the explicit RGB background on the editor body so the terminal's
       -- background-opacity (which only blends cells with no explicit bg
       -- color set) actually applies to nvim too. Floats/popups/statusline
       -- keep their solid backgrounds for legibility.
