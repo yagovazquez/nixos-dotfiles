@@ -17,6 +17,7 @@ Check `hostname` first to know which machine you're on.
 - `system/`: NixOS modules **shared by both machines** (`default.nix`, `common.nix`, `desktop.nix`, `theme.nix`).
 - `home/`: home-manager config **shared by both machines** (`programs/`, `configs/`, `scripts.nix`, `theme.nix`).
 - `hosts/laptop/`, `hosts/pc/`: **one machine only**. `default.nix` holds the NixOS side: hardware, hostname, `system.stateVersion`. `home.nix` holds the home-manager side: `home.stateVersion`, monitors, waybar modules. The PC adds `nvidia.nix`, `gaming.nix`, `remote.nix`, `labwc.nix` and `labwc/`.
+  The laptop adds `tracker/`, a Python (Textual) habit tracker packaged there; its data is in `~/.local/share/tracker/`, never in the repo.
 
 Rule: if only one machine needs something, it goes in `hosts/<name>/`. Shared files set a default with `lib.mkDefault` and hosts override it. Current examples:
 - the keyboard layout: Spanish by default, US on the PC;

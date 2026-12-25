@@ -11,7 +11,8 @@ let
 			osConfig.services.xserver.xkb.layout
 			(toString config.my.hyprland.cursorSize)
 		]
-		(builtins.readFile ./hyprland.lua);
+		(builtins.readFile ./hyprland.lua)
+		+ config.my.hyprland.extraConfig;
 in
 {
 	options.my.hyprland.monitors = lib.mkOption {
@@ -27,6 +28,12 @@ in
 		type = lib.types.int;
 		default = 22;
 		description = "XCURSOR_SIZE for Hyprland on this machine, spliced into hyprland.lua at __CURSOR_SIZE__.";
+	};
+
+	options.my.hyprland.extraConfig = lib.mkOption {
+		type = lib.types.lines;
+		default = "";
+		description = "Lua appended to the end of hyprland.lua on this machine (e.g. extra keybindings).";
 	};
 
 	config = {
