@@ -36,6 +36,36 @@ to be saved locally.
 
 **Open question:** is there a Hevy Pro subscription?
 
+## Reading list (idea from December 2026)
+
+Goal: keep track of the books, papers and articles read for Machine Learning,
+and link them to the minutes already logged. Available in any tracker, so
+German books would work too.
+
+**Core, start here**
+- Items with a title, a type (book, paper, article, course), an optional link
+  or PDF, and a status: to read, reading, finished, dropped.
+- A Reading panel under Today and This week with what's in progress, and a key
+  (`r`) for the full list.
+- When logging time, optionally pick the item and the page reached. That gives
+  hours per book and an estimate of what's left. Logging without picking
+  anything keeps working as now.
+- On finishing, ask for a line or two on what was worth remembering.
+- `o` opens the PDF in sioyek or the link in the browser.
+
+**Maybe later**
+- `tracker read <url>` to save something for later; for arXiv links, fill in
+  the title and authors.
+- Mark on the heatmap the days something was finished.
+- Take the page and highlights from sioyek automatically. Not checked yet what
+  sioyek stores.
+
+**Left out on purpose:** ratings, tags and a pages-per-day goal. They add
+upkeep, and page goals favour easy books over a hard paper.
+
+**Open question:** log time against each item (suggested, always optional), or
+just a simple list of what's read and to read?
+
 ## Smaller ones
 - Count German videos automatically while the browser plays them, only for
   channels marked as German.
