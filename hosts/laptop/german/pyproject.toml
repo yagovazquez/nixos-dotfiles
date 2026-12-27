@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "german"
+version = "0.1.0"
+dependencies = ["textual", "wordfreq"]
+
+[project.scripts]
+german = "german.cli:main"
+
+[tool.setuptools]
+packages = ["german"]
+
+[tool.setuptools.package-data]
+german = ["player.lua"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"

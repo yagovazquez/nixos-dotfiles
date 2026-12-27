@@ -2,7 +2,7 @@
 { pkgs, ... }:
 
 {
-  imports = [ ./power.nix ./screen-record.nix ./tracker/home.nix ];
+  imports = [ ./power.nix ./screen-record.nix ./tracker/home.nix ./german/home.nix ];
 
   # Release of the first home-manager install on this machine. Never change it.
   home.stateVersion = "25.05";
