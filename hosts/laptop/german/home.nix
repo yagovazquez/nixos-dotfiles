@@ -1,5 +1,6 @@
-# Installs `german` (see ./default.nix), opened with Super+D, and `artikel`, the
-# der/die/das game, with Super+Shift+D.
+# Installs `german` (see ./default.nix) and its games: `artikel` (der/die/das)
+# and `detektiv` (detective stories). They open from the launcher, Super+P.
+# Super+Shift+L looks a German word up; Super+L is only for English here.
 { config, lib, pkgs, unstablePkgs, ... }:
 
 let
@@ -43,7 +44,25 @@ in
     # GERMAN_WINDOW: it may hide itself while a video plays.
     (window "german" "export GERMAN_WINDOW=1; exec kitty --class german --title German german")
     (window "artikel" "exec kitty --class artikel --title 'Der Die Das' -o font_size=17 artikel")
+    (window "detektiv" "exec kitty --class detektiv --title Detektiv -o font_size=15 detektiv")
+
+    # Like float-sdcv-kitty (home/scripts.nix), with the dictionary of `german`.
+    (pkgs.writeShellApplication {
+      name = "german-look-window";
+      runtimeInputs = with pkgs; [ german kitty less rofi ];
+      runtimeEnv = theme;
+      text = ''
+        word="$(rofi -dmenu -p 'Deutsch:' -i -no-fixed-num-lines -lines 0 || true)"
+        [ -z "$word" ] && exit 0
+        # shellcheck disable=SC2016
+        exec kitty --class german-look --title "Deutsch: $word" -o font_size=12 \
+          sh -c 'german look "$1" 2>&1 | less -R' sh "$word"
+      '';
+    })
   ];
+
+  # German words have their own dictionary, so Super+L leaves them out.
+  my.dictionary = "WordNet";
 
   # For the launcher (Super+P).
   xdg.desktopEntries.german = {
@@ -70,6 +89,18 @@ in
     };
   };
 
+  xdg.desktopEntries.detektiv = {
+    name = "Detektiv";
+    comment = "Solve a case by reading German";
+    exec = "detektiv-window";
+    icon = "${../icons/detektiv.svg}";
+    categories = [ "Education" "Game" ];
+    settings = {
+      Keywords = "german;deutsch;krimi;detective;caso;";
+      StartupWMClass = "detektiv";
+    };
+  };
+
   # AnkiConnect lets `german` add cards through Anki itself while it's open.
   # It only listens on this machine (127.0.0.1:8766). `recursive` keeps the
   # folder writable, because Anki stores the add-on's settings in it.
@@ -88,7 +119,6 @@ in
         size = "1180 700",
         center = true,
     })
-    hl.bind(mainMod .. " + D", hl.dsp.exec_cmd("german-window"))
     hl.window_rule({
         name = "artikel",
         match = { class = "^(artikel)$" },
@@ -96,6 +126,20 @@ in
         size = "1000 640",
         center = true,
     })
-    hl.bind(mainMod .. " + SHIFT + D", hl.dsp.exec_cmd("artikel-window"))
+    hl.window_rule({
+        name = "detektiv",
+        match = { class = "^(detektiv)$" },
+        float = true,
+        size = "1180 740",
+        center = true,
+    })
+    hl.window_rule({
+        name = "german-look",
+        match = { class = "^(german-look)$" },
+        float = true,
+        size = "900 700",
+        center = true,
+    })
+    hl.bind(mainMod .. " + SHIFT + L", hl.dsp.exec_cmd("german-look-window"))
   '';
 }

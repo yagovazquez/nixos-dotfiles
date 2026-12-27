@@ -9,6 +9,7 @@ from .store import Store
 HELP = """\
   german             open the app
   german LINK        open a YouTube video in German
+  german look WORD   look a word up in the dictionary
   german sync        send the saved words to Anki (it has to be open)
   german setup       download the dictionary again
 """
@@ -51,8 +52,12 @@ def from_player(action, args):
 def run(argv):
     if argv and argv[0].startswith("_"):
         return from_player(argv[0], argv[1:])
+    if argv and argv[0] == "look":
+        from .look import look
+
+        return print(look(" ".join(argv[1:])))
     parser = argparse.ArgumentParser(
-        prog="german", usage="german [LINK | sync | setup]", epilog=HELP,
+        prog="german", usage="german [LINK | look WORD | sync | setup]", epilog=HELP,
         formatter_class=argparse.RawDescriptionHelpFormatter,
     )
     parser.add_argument("what", nargs="?", help=argparse.SUPPRESS)

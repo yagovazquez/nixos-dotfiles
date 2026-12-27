@@ -53,8 +53,12 @@ class NewWord:
 
 def analyse(captions, dictionary):
     """[(sentence, [entries of each word])] for the whole video."""
+    return look_up(cc.sentences(cc.words(captions)), dictionary)
+
+
+def look_up(sentences, dictionary):
     result = []
-    for sentence in cc.sentences(cc.words(captions)):
+    for sentence in sentences:
         found = [list(dictionary.lookup(w.core, i == 0)) for i, w in enumerate(sentence)]
         for i, word in enumerate(sentence):
             particle = word.core.lower()

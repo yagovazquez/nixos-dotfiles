@@ -10,12 +10,13 @@ dependencies = ["textual", "wordfreq"]
 [project.scripts]
 german = "german.cli:main"
 artikel = "german.artikel:main"
+detektiv = "german.detektiv:main"
 
 [tool.setuptools]
 packages = ["german"]
 
 [tool.setuptools.package-data]
-german = ["player.lua"]
+german = ["player.lua", "cases/*.txt"]
 
 [tool.pytest.ini_options]
 asyncio_mode = "auto"

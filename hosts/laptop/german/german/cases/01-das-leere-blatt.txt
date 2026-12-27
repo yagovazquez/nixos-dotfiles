@@ -1,0 +1,925 @@
+title: Das leere Blatt
+english: The empty sheet
+about: Ein teures Bild ist weg. Fünf Menschen wissen etwas. Nicht alle sagen dir die Wahrheit.
+people: lindner=Viktor Lindner, clara=Clara Lindner, jonas=Jonas Weber, brandt=Helga Brandt, vogt=Martin Vogt
+culprit: vogt
+names: Deniz, Emil, Grünbach
+evidence: echte-zeit gaestecode nasse-hose vogt-luege vogt-wusste motiv nur-vogt vertrag bezahlt vorschlag
+
+* Künstler = artist
+* Zeichnung = drawing
+* zeichnen = to draw
+* Atelier = an artist's studio
+* Flur = hall
+* Treppe = stairs
+* Rahmen = frame
+* Scheibe = window pane
+* Scherbe = piece of broken glass
+* Glas = glass
+* kaputt = broken
+* Alarmanlage = alarm system
+* Hintertür = back door
+* Tür = door
+* Dieb = thief
+* stehlen = to steal
+* Expertin = expert (a woman)
+* Vertrag = contract
+* Versicherung = insurance
+* Beweis = proof, evidence
+* lügen = to lie, not tell the truth
+* Galerie = art gallery
+* Museum = museum
+* berühmt = famous
+* verschwinden = to disappear
+* Küche = kitchen
+* Wohnzimmer = living room
+* Garten = garden
+* Terrasse = terrace
+* Wand = wall
+* leer = empty
+* hängen = to hang
+* Boden = floor, ground
+* sauber = clean
+* schmutzig = dirty
+* putzen = to clean
+* Staub = dust
+* Stift = pencil
+* Papier = paper
+* Blatt = sheet of paper
+* Regen = rain
+* regnen = to rain
+* nass = wet
+* Spur = trace, track
+* Schuh = shoe
+* Müll = rubbish
+* zittern = to tremble, shake
+* Decke = blanket
+* Operation = operation
+* Chor = choir
+* singen = to sing
+* Umschlag = envelope
+* Hafen = harbour
+* Schiff = ship
+* Winterhafen = winter harbour (the name of the drawing)
+* Schnee = snow
+* Ofen = stove
+* Hose = trousers
+* Knie = knee
+* Anwältin = lawyer (a woman)
+* unterschreiben = to sign
+* Gast = guest
+* Gasthaus = pub, inn
+* Wirtin = landlady of the pub
+* umsonst = for free
+* versprechen = to promise
+* Gefängnis = prison
+* Notiz = note
+* Notizbuch = notebook
+* Uhr = clock, o'clock
+* Winterzeit = winter time (clocks go back one hour)
+* Sommerzeit = summer time
+* Viertel = quarter
+* Einbrecher = burglar
+* merkwürdig = strange
+* seltsam = strange
+* verstecken = to hide
+* allein = alone
+* aufhören = to stop
+* prüfen = to check, examine
+* Tasse = cup
+* Kuchen = cake
+* Werbung = adverts
+* Katze = cat
+* Tablette = pill
+* Köln = Cologne
+* Mantel = coat
+* Autoschlüssel = car key
+* Rolle = roll, tube
+* Miete = rent
+* Kunst = art
+* Student = student
+* Genie = genius
+* traurig = sad
+* nervös = nervous
+* müde = tired
+* freundlich = friendly
+* leise = quiet
+* ruhig = calm
+* plötzlich = suddenly
+* Zeitung = newspaper
+* Anzug = suit
+* duschen = to have a shower
+* verkaufen = to sell
+* bezahlen = to pay
+* anrufen = to call, phone
+* öffnen = to open
+* zeigen = to show
+* passieren = to happen
+* Tochter = daughter
+* Kollege = colleague
+* Polizei = police
+* Tisch = table
+* Stuhl = chair
+* Fenster = window
+* Loch = hole
+* Finger = finger
+* schwarz = black
+* Stein = stone
+* Holz = wood
+* weich = soft
+* Bildschirm = screen
+* Kalender = calendar
+* Hotel = hotel
+* Bar = bar
+* draußen = outside
+* drinnen = inside
+* innen = inside
+* außen = outside
+* hinten = at the back
+* rechts = on the right
+* links = on the left
+* genau = exactly
+* niemand = nobody
+* jemand = somebody
+* damals = back then
+* trotzdem = still, anyway
+* deshalb = that's why
+* Stück = piece
+* Hund = dog
+* Schüler = student, pupil
+* Motiv = motive, reason
+* Fall = case
+* passen = to fit
+* Bett = bed
+* Punkt = point
+* Kasten = box
+* verlassen = to leave
+* erfahren = to find out
+* Angst = fear
+* verlieren = to lose
+* fertig = finished
+* Ruhe = quiet, peace
+* Wahrheit = truth
+* Übung = practice
+* lächeln = to smile
+* lachen = to laugh
+* bestellen = to order
+* holen = to fetch, get
+* verbrennen = to burn
+* verstehen = to understand
+* kaputtgehen = to break
+* herausnehmen = to take out
+* anmachen = to turn on, light
+* nachsehen = to go and look
+* zurückkommen = to come back
+* ausziehen = to take off (clothes)
+* aufstehen = to get up, stand up
+* anfangen = to begin
+* ansehen = to look at
+* aussehen = to look (tired, happy...)
+* telefonieren = to phone
+* rufen = to call out, shout
+* steigen = to climb, get into
+* hell = bright, light
+* Krone = crown (the name of the hotel)
+* Anker = anchor (the name of the pub)
+* Geheimnis = secret
+* wunderbar = wonderful
+* komisch = strange, funny
+* böse = angry
+* froh = happy, glad
+* nachts = at night
+* abends = in the evenings
+* darunter = under it
+* daneben = next to it
+* jung = young
+* sitzen = to sit
+* fallen = to fall
+* halb = half (halb elf = 10:30!)
+* offen = open
+* Büro = office
+* gleich = same
+
+% Freitagvormittag: Das Haus | 10:30 | 12:40 | ankunft | ende-vormittag
+In der Nacht ist die Zeichnung von Viktor Lindner verschwunden. Du bist in seinem Haus und sprichst mit den Leuten.
+
+% Freitagnachmittag: Die Stadt | 14:00 | 16:00 | stadt | ende-nachmittag
+Am Vormittag warst du im Haus von Viktor Lindner. Jetzt bist du in der Stadt. Du willst mit seiner Tochter Clara und mit Martin Vogt sprechen.
+
+% Samstag: Die Wahrheit | 9:30 | 11:15 | samstag | ende-samstag
+Du bist wieder im Haus. Um Viertel nach elf kommen alle ins Wohnzimmer. Dann musst du sagen, wer es war.
+
+= ankunft: Vor dem Haus
+Es ist Freitag, der 30. Oktober. Du arbeitest bei der Polizei in Grünbach. Das ist eine kleine Stadt. Dein Kollege Deniz steht vor einem alten Haus.
+
+„Guten Morgen!“, sagt er. „Hier wohnt Viktor Lindner. Er ist ein berühmter Künstler. Gestern Nacht ist eine Zeichnung aus seinem Haus verschwunden. Sie heißt ‚Winterhafen‘ und kostet 40.000 Euro. Heute wollte ein Museum sie kaufen.“
+
+„Wer war gestern Abend hier?“, fragst du.
+
+„Fünf Personen haben zusammen gegessen: Herr Lindner, seine Tochter Clara, der Student Jonas, Frau Brandt und Martin Vogt. Frau Brandt arbeitet hier im Haus. Herr Vogt hat eine Galerie und verkauft die Bilder von Herrn Lindner.“
+
+Deniz sieht auf seine Uhr. „Es ist halb elf. Wir haben zwei Stunden. Du kannst nicht alles machen. Was machst du zuerst?“
+- 0 Ins Haus gehen (go into the house) > haus
+
+= haus: Im Flur
+Du stehst im Flur. An der Wand hängen viele Bilder. Links ist die Küche, rechts ist das Wohnzimmer. Hinten ist eine Tür zum Garten. Eine Treppe geht nach oben, zum Atelier.
+
+Neben der Hintertür hängt ein kleiner Kasten. Das ist die Alarmanlage.
+~ Du stehst wieder im Flur. Was machst du jetzt?
+- 10 Nach oben ins Atelier gehen (go up to the studio) > atelier
+- 10 Die Alarmanlage ansehen (look at the alarm system) > anlage
+- 10 Auf die Terrasse gehen (go out to the terrace) > terrasse
+- 10 Mit Herrn Lindner sprechen (talk to Mr Lindner) > lindner
+- 10 Mit Frau Brandt sprechen (talk to Mrs Brandt) > brandt
+- 10 Mit Jonas sprechen (talk to Jonas) > jonas
+- 0 Für heute Vormittag aufhören (stop for this morning) > ende-vormittag
+
+= atelier: Im Atelier
+Hier arbeitet Herr Lindner. Das Zimmer ist groß und hell. In der Mitte steht ein langer Tisch.
+
+Eine Scheibe im Fenster ist kaputt. An der Wand hängt ein leerer Rahmen. Bis gestern war hier der ‚Winterhafen‘.
+~ Du bist wieder im Atelier. Es ist kalt hier.
+- 10 Das Fenster ansehen (look at the window) > fenster
+- 10 Den leeren Rahmen ansehen (look at the empty frame) > rahmen
+- 10 Den Tisch ansehen (look at the table) > tisch
+- 0 Zurück in den Flur (back to the hall) > haus !samstag
+- 0 Zurück in den Flur (back to the hall) > samstag ?samstag
+
+= fenster: Das Fenster
+In der Scheibe ist ein großes Loch. Eine Hand passt gut durch das Loch. So kann man von außen das Fenster öffnen. War das ein Einbrecher?
+
+Du siehst auf den Boden. Du suchst das Glas, aber da ist nichts. Der Boden ist ganz sauber.
+
+„Frau Brandt, haben Sie hier geputzt?“, rufst du.
+
+„Nein!“, ruft sie aus der Küche. „Ich war nur an der Tür. Ich habe das Loch gesehen und die Polizei angerufen.“
++ scheibe
+
+= rahmen: Der leere Rahmen
+Der Rahmen ist nicht kaputt. Jemand hat ihn von der Wand genommen und hinten geöffnet. Er hat die Zeichnung herausgenommen. Und dann hat er den Rahmen wieder an die Wand gehängt!
+
+Das ist merkwürdig. Ein Dieb hat nicht viel Zeit. Warum hängt er einen leeren Rahmen zurück?
+
+Vielleicht hat diese Person oft Bilder in der Hand.
++ rahmen
+
+= tisch: Der Tisch
+Auf dem Tisch liegen Stifte und Papier. Du nimmst einen Stift in die Hand. Er ist voll Staub. Auch auf dem Papier ist Staub, und auch auf dem Stuhl.
+
+An der Wand hängt ein Kalender. Im September steht dort: ‚Winterhafen fertig!‘
+
+Das war vor sechs Wochen. Aber an diesem Tisch hat schon sehr lange niemand gearbeitet.
++ staub
+
+= anlage: Die Alarmanlage
+Die Alarmanlage hat einen kleinen Bildschirm. Hier kannst du lesen, wann die Hintertür offen war. Für Donnerstag steht da:
+
+21:58 Uhr, Tür auf, Code 1. 22:02 Uhr, Tür zu.
+
+22:35 Uhr, Tür auf, Code 4. 22:50 Uhr, Tür zu.
+
+Danach war die Tür bis zum Morgen zu.
+
+Oben rechts steht, wie spät es jetzt ist. Du siehst auch auf deine eigene Uhr. Dann schreibst du beide Zeiten in dein Notizbuch.
+
+„Die Alarmanlage ist alt“, sagt Frau Brandt. „Seit dem Sommer hat niemand etwas daran gemacht. Keiner weiß, wie das geht.“
++ protokoll
++ uhr
+
+= terrasse: Auf der Terrasse
+Du stehst im Garten, auf der Terrasse. Über dir ist das Fenster vom Atelier. Eine Treppe aus Holz geht nach oben zum Fenster.
+
+Auf den Steinen liegt Glas. Du siehst große und kleine Scherben.
+
+Der Boden vor der Treppe ist weich und nass. „Am Donnerstagabend hat es geregnet“, sagt Deniz. „Von halb neun bis zehn. Ich war mit dem Hund draußen.“
+
+Auf so einem Boden sieht man jeden Schuh. Aber hier ist keine Spur.
++ scherben
+
+= lindner: Im Wohnzimmer
+Viktor Lindner ist 81 Jahre alt. Er sitzt auf einem Stuhl am Ofen. Er sieht müde aus.
+
+„Möchten Sie einen Tee?“, fragt er freundlich. Er nimmt eine Tasse. Aber seine rechte Hand zittert stark, und der Tee läuft auf den Tisch.
+
+Schnell versteckt er die Hand unter einer Decke. „Das ist nichts“, sagt er. „Ich bin alt.“
+~ Herr Lindner sitzt am Ofen. Seine Hand ist unter der Decke.
++ zittern
+- 5 „Was haben Sie gestern Abend gemacht?“ (What did you do last night?) > lindner-abend
+- 5 „Erzählen Sie mir von der Zeichnung.“ (Tell me about the drawing.) > lindner-bild
+- 5 „Wer kennt die Codes?“ (Who knows the codes?) > codes
+- 5 „Warum wohnt Jonas hier?“ (Why does Jonas live here?) > lindner-jonas
+- 0 Zurück in den Flur (back to the hall) > haus
+
+= lindner-abend: Herr Lindner über den Abend
+„Wir haben zusammen gegessen. Um Viertel nach acht sind Clara und Martin Vogt nach Hause gegangen. Dann hat es angefangen zu regnen.“
+
+Er trinkt einen Schluck Tee.
+
+„Um neun habe ich eine Tablette genommen und bin ins Bett gegangen. Mit der Tablette schlafe ich sehr gut. Ich habe nichts gehört.“
+
+= lindner-bild: Herr Lindner über die Zeichnung
+„Der ‚Winterhafen‘ … ja“, sagt er. „Den habe ich im Sommer gemacht.“ Er sieht dich nicht an.
+
+„War das viel Arbeit?“
+
+„Arbeit? Nein, nein. Das ging … sehr schnell.“ Dann sagt er leise: „Bitte, können wir über etwas anderes sprechen? Es ist nur Papier. Vielleicht ist es besser so. Vielleicht ist es gut, dass es weg ist.“
+
+Das ist seltsam. Er hat gerade 40.000 Euro verloren!
++ lindner-satz
+
+= codes: Die Codes
+„Jeder hat einen eigenen Code“, sagt Herr Lindner. „Frau Brandt hat Code 1. Jonas hat Code 2. Ich habe Code 3.“
+
+„Und Code 4?“
+
+„Der ist für Gäste. Nur Clara und Martin Vogt kennen ihn. Martin holt manchmal Bilder ab, wenn ich schlafe. Ich kenne ihn seit dreißig Jahren. Er ist mein Freund.“
++ gaestecode
+
+= lindner-jonas: Herr Lindner über Jonas
+„Jonas wohnt seit einem Jahr bei uns. Er studiert Kunst und hat nicht viel Geld. Er hilft mir im Haus. Dafür bezahlt er keine Miete.“
+
+„Das ist gut für Sie beide.“
+
+„Ja. Ohne Jonas …“ Er spricht nicht weiter. Dann sagt er: „Jonas ist ein guter Junge. Bitte glauben Sie mir das.“
+
+= brandt: In der Küche
+Helga Brandt arbeitet seit zwanzig Jahren hier. Sie kocht und putzt für Herrn Lindner. Ihre Küche ist sehr sauber. Auf dem Tisch steht ein Kuchen.
+
+„Sie essen doch ein Stück?“, sagt sie. Das ist keine Frage.
+~ Frau Brandt putzt die Küche. „Haben Sie noch Fragen?“, sagt sie.
+- 5 „Haben Sie in der Nacht etwas gehört?“ (Did you hear anything at night?) > brandt-nacht
+- 5 „Was haben Sie heute Morgen gemacht?“ (What did you do this morning?) > brandt-morgen
+- 5 „Was denken Sie über Jonas?“ (What do you think of Jonas?) > brandt-jonas
+- 5 „Wer kennt die Codes?“ (Who knows the codes?) > brandt-codes !gaestecode
+- 0 Zurück in den Flur (back to the hall) > haus
+
+= brandt-nacht: Frau Brandt über die Nacht
+„Um neun habe ich den Müll nach draußen gebracht. Es hat stark geregnet! Dann war ich in meinem Zimmer und habe einen Film gesehen.“
+
+„Und dann?“
+
+„Um zwanzig vor zehn habe ich etwas gehört. Da ist Glas kaputtgegangen! Ich weiß die Zeit genau. Im Fernsehen kam gerade Werbung.“
+
+„Haben Sie nachgesehen?“
+
+„Nein“, sagt sie leise. „Ich habe gedacht, dass es die Katze war. Die macht immer etwas kaputt.“
++ klirren
+
+= brandt-morgen: Frau Brandt über den Morgen
+„Ich stehe immer um sechs Uhr auf. Zuerst habe ich den Flur geputzt. Der Boden an der Hintertür war nass und schmutzig. Aber ich hatte ihn am Donnerstag nach dem Essen geputzt! Und ich ziehe an der Tür immer meine Schuhe aus.“
+
+„Sie haben den Boden heute Morgen geputzt?“, fragst du.
+
+„Natürlich.“ Dann versteht sie. „Oh nein. War das eine Spur?“
+
+Du sagst nichts und isst deinen Kuchen.
++ boden
+
+= brandt-jonas: Frau Brandt über Jonas
+„Jonas? Er schläft bis elf Uhr. Er putzt nie. Und seine Finger sind immer schwarz!“
+
+Sie kommt näher und spricht ganz leise. „Letzte Woche lag ein Umschlag auf seinem Bett. Da war Geld drin, 2.000 Euro! Woher hat ein Student so viel Geld?“
+
+„Und noch etwas. Abends geht er oft ins Gasthaus ‚Zum Anker‘. Herr Lindner weiß das nicht. Jonas hat ihm versprochen, dass er nachts im Haus bleibt.“
++ umschlag
+
+= brandt-codes: Frau Brandt über die Codes
+„Ich habe Code 1. Jonas hat Code 2, und Herr Lindner hat Code 3. Code 4 ist für Gäste. Nur Clara und Herr Vogt kennen ihn.“
+
+„Benutzen Sie auch manchmal Code 4?“
+
+„Nein, warum? Ich habe doch meinen eigenen.“
++ gaestecode
+
+= jonas: Bei Jonas
+Jonas Weber ist 24 Jahre alt. Er öffnet die Tür nur ein bisschen. Er ist nervös.
+
+„Polizei? Ja, klar“, sagt er. Seine Finger sind schwarz.
+~ Jonas steht wieder an der Tür. „Noch eine Frage?“, sagt er nervös.
+- 5 „Wo waren Sie gestern Abend?“ (Where were you last night?) > jonas-abend
+- 5 „Warum sind Ihre Finger schwarz?“ (Why are your fingers black?) > jonas-finger
+- 5 „Woher haben Sie so viel Geld?“ (Where did you get so much money?) > jonas-geld ?umschlag
+- 15 „Darf ich Ihr Zimmer sehen?“ (May I see your room?) > jonas-zimmer
+- 0 Zurück in den Flur (back to the hall) > haus
+
+= jonas-abend: Jonas über den Abend
+„Nach dem Essen war ich müde. Ich bin um neun ins Bett gegangen.“
+
+„Haben Sie das Glas gehört?“
+
+„Welches Glas? Ach so. Nein, ich habe geschlafen.“ Er sieht auf den Boden. „Ich war die ganze Nacht hier im Haus. Das können Sie auch Herrn Lindner sagen.“
++ jonas-aussage
+
+= jonas-finger: Jonas über seine Finger
+„Meine Finger? Das ist … vom Ofen. Ich mache jeden Morgen den Ofen für Herrn Lindner an.“
+
+„Sie studieren Kunst. Zeichnen Sie auch?“
+
+„Ich? Nein, nein! Ich kann das gar nicht. Ich lese nur Bücher über Kunst.“ Er lacht, aber er sieht nicht froh aus.
+
+= jonas-geld: Jonas über das Geld
+„Hat Frau Brandt das erzählt?“ Jonas ist jetzt sehr nervös.
+
+„2.000 Euro sind viel Geld für einen Studenten.“
+
+„Ich habe einen Job. Ich habe gearbeitet und Geld bekommen. Das ist alles.“
+
+„Was für ein Job ist das?“
+
+„Das darf ich nicht sagen“, sagt er leise.
+
+= jonas-zimmer: Das Zimmer von Jonas
+Jonas möchte das nicht. Aber dann öffnet er die Tür. „Bitte. Es ist nicht sauber.“
+
+Das stimmt. Überall liegen Bücher. Auf dem Bett liegt eine Decke, und unter der Decke siehst du Papier. Du nimmst es in die Hand.
+
+Es ist eine Zeichnung: ein Hafen im Winter, mit Schiffen und Schnee. Da ist noch ein Blatt, und noch eins. Zwanzigmal der gleiche Hafen! Und jeder ist ein bisschen besser als der letzte.
+
+„Das ist … nur eine Übung“, sagt Jonas. „Bitte sagen Sie Herrn Lindner nichts.“
++ skizzen
+
+= ende-vormittag: Am Mittag
+Du sitzt mit Deniz im Auto. Ihr esst Brötchen.
+
+„Und? Weißt du schon, wer es war?“, fragt er.
+
+„Nein“, sagst du. „Aber ich glaube, dass nicht alle die Wahrheit sagen.“
+
+„Clara Lindner ist heute in ihrem Büro“, sagt Deniz. „Und Martin Vogt ist bis morgen im Hotel Krone. Er wohnt eigentlich in Köln.“
+
+Du öffnest dein Notizbuch. Vielleicht passen zwei Notizen zusammen.
+
+= stadt: Im Auto
+Es ist zwei Uhr. Du hast bis vier Uhr Zeit. Dann braucht Deniz das Auto.
+
+Wohin fährst du zuerst?
+~ Du sitzt wieder im Auto. Wohin fährst du jetzt?
+- 20 Zum Hotel Krone fahren (drive to the Hotel Krone) > krone
+- 20 Zu Claras Büro fahren (drive to Clara's office) > clara
+- 25 Zum Gasthaus ‚Zum Anker‘ fahren (drive to the pub) > anker
+- 10 Im Museum anrufen (phone the museum) > museum
+- 0 Für heute aufhören (stop for today) > ende-nachmittag
+
+= krone: Im Hotel Krone
+Das Hotel ist groß und teuer. Ein Mann sitzt am Fenster und liest Zeitung. Er trägt einen schönen, hellen Anzug. Das ist Martin Vogt.
+
+Hinten siehst du die Bar.
+~ Du bist wieder im Hotel.
+- 0 Mit Herrn Vogt sprechen (talk to Mr Vogt) > vogt
+- 15 Mit dem Mann an der Bar sprechen (talk to the man at the bar) > bar
+- 0 Zurück zum Auto (back to the car) > stadt
+
+= vogt: Martin Vogt
+„Das ist so traurig!“, sagt Vogt und gibt dir die Hand. „Der ‚Winterhafen‘ ist Viktors bestes Bild. Ich hoffe, dass Sie den Einbrecher bald finden.“
+
+Er bestellt zwei Kaffee. Er fragt dich nicht, ob du einen möchtest.
+~ „Sie schon wieder!“, sagt Vogt und lächelt.
+- 5 „Was haben Sie gestern nach dem Essen gemacht?“ (What did you do after dinner?) > vogt-abend
+- 5 „Wer bekommt jetzt das Geld?“ (Who gets the money now?) > vogt-geld
+- 5 „Das Museum wollte das Bild prüfen, oder?“ (The museum wanted to check the picture, right?) > vogt-pruefung ?gutachten
+- 5 „Sie kennen Code 4, richtig?“ (You know code 4, right?) > vogt-code ?gaestecode
+- 0 Nicht weiter fragen (stop asking) > krone
+
+= vogt-abend: Vogt über den Abend
+„Ich bin um Viertel nach acht gegangen. Ich war im Hotel, bevor der Regen kam. Zum Glück! Mein Anzug war teuer.“
+
+„Und dann?“
+
+„Zuerst war ich in meinem Zimmer. Später war ich hier an der Bar. Fragen Sie den Mann an der Bar! Ich habe das Hotel den ganzen Abend nicht mehr verlassen.“
++ vogt-aussage
+
+= vogt-geld: Vogt über das Geld
+„Das Museum bezahlt jetzt natürlich nichts. Aber es gibt eine Versicherung.“
+
+„Wer bekommt das Geld von der Versicherung? Herr Lindner?“
+
+Vogt trinkt langsam seinen Kaffee. „Nein. Zuerst bekommt es die Galerie. Also ich. So steht es im Vertrag. Aber ich spreche natürlich mit Viktor.“
++ vertrag
+
+= vogt-pruefung: Vogt über die Prüfung
+Vogt lächelt nicht mehr.
+
+„Prüfen? Ach so, die Expertin. Das habe ich erst am Freitagmorgen gehört. Da war das Bild schon weg.“ Er sieht auf seine Uhr. „Und warum prüfen? Ich verkaufe Viktors Bilder seit dreißig Jahren. Alle Museen kennen mich.“
++ vogt-pruefung-aussage
+
+= vogt-code: Vogt über den Code
+„Code 4? Ja, vielleicht habe ich ihn irgendwo. Viktor hat ihn mir einmal gegeben.“ Er lacht. „Aber ich vergesse Zahlen immer. Fragen Sie Clara. Sie benutzt ihn öfter als ich.“
+
+Interessant. Jetzt sollst du an Clara denken und nicht an ihn.
+
+= bar: An der Bar
+Der Mann an der Bar heißt Emil. Er spricht gern.
+
+„Der Herr aus Köln? Ja, der war am Donnerstag hier. Er ist um fünf nach zehn gekommen und bis halb zwölf geblieben. Er hat drei Whisky getrunken.“
+
+„War etwas seltsam?“
+
+Emil denkt nach. „Ja, seine Hose! Die war ganz nass, bis zu den Knien. Ich habe gefragt: ‚Waren Sie draußen im Regen?‘ Er hat gesagt: ‚Nein, ich war den ganzen Abend in meinem Zimmer.‘ Das war schon komisch.“
++ nasse-hose
++ bar-zeit
+
+= clara: In Claras Büro
+Clara Lindner ist Anwältin. Auf ihrem Tisch liegen drei Telefone.
+
+„Ich habe fünf Minuten“, sagt sie. „Heute rufen alle Zeitungen an. Das ist nicht gut für meinen Vater.“
+~ Clara telefoniert. Aber sie zeigt auf den Stuhl. Du kannst noch etwas fragen.
+- 5 „Wo waren Sie am Donnerstag nach dem Essen?“ (Where were you on Thursday after dinner?) > clara-abend
+- 5 „Was steht im Vertrag?“ (What does the contract say?) > clara-vertrag
+- 5 „Was wollte das Museum am Freitag machen?“ (What did the museum want to do on Friday?) > clara-pruefung
+- 5 „Wie geht es Ihrem Vater?“ (How is your father?) > clara-vater
+- 0 Zurück zum Auto (back to the car) > stadt
+
+= clara-abend: Clara über den Abend
+„Um Viertel nach acht bin ich zu meinem Chor gefahren. Wir haben von halb neun bis zehn gesungen. Wir sind dreißig Leute. Sie können alle fragen.“
+
+„Und nach zehn?“
+
+„Da war ich zu Hause. Allein.“ Sie sieht dich an. „Glauben Sie, dass ich es war? Ja, ich kenne Code 4. Aber ich stehle nicht von meinem Vater!“
++ clara-aussage
+
+= clara-vertrag: Clara über den Vertrag
+Clara holt den Vertrag. „Martin hat ihn geschrieben. Ich finde ihn nicht gut. Lesen Sie Punkt 7.“
+
+Du liest: ‚Wenn jemand das Bild stiehlt, bekommt die Galerie Vogt das Geld von der Versicherung.‘
+
+„Die Galerie? Und Ihr Vater?“
+
+„Mein Vater muss dann Martin fragen. Aber er hat unterschrieben. Er liest so etwas nie.“
++ vertrag
+
+= clara-pruefung: Clara über das Museum
+„Das Museum wollte das Bild zuerst prüfen. Am Freitag um zehn sollte eine Expertin kommen, Frau Doktor Sommer. Sie kann sagen, wer ein Bild gemacht hat und wie alt es ist.“
+
+„Wer hat das gewusst?“
+
+„Ich habe es am Donnerstag erfahren. Um fünf Uhr habe ich Martin angerufen und es ihm gesagt. Er war plötzlich ganz ruhig. Dann hat er gefragt, ob die Expertin auch einen Monat später kommen kann. Aber das Museum wollte nicht warten.“
++ gutachten
++ anruf
+
+= clara-vater: Clara über ihren Vater
+„Er wird alt. Vor zwei Jahren hatte er eine Operation an der rechten Hand. Seitdem ist die Hand schlecht. Er kann keine Tasse halten.“
+
+Sie sieht jetzt müde aus.
+
+„Aber er zeichnet immer noch! Fünf neue Bilder in einem Jahr. Ich verstehe nicht, wie er das macht.“
++ eingriff
+
+= anker: Im Gasthaus Zum Anker
+Das Gasthaus ist klein und laut. Du fragst die Wirtin nach Jonas. Sie lacht.
+
+„Jonas? Ja, der war gestern hier, von neun bis elf. Er kommt jeden Donnerstag. Er sitzt immer da hinten und zeichnet die Gäste. Sehen Sie mal!“
+
+An der Wand hängt eine Zeichnung von ihr. Sie ist wunderbar.
+
+„Er zeichnet, und ich gebe ihm umsonst Bier“, sagt sie. „Der Junge ist ein Genie! Aber gestern war er traurig. Er hat gesagt: ‚Ich will aufhören, aber ich weiß nicht, wie.‘“
++ anker
+
+= anker-telefon: Das Gasthaus am Telefon
+Du fragst die Wirtin am Telefon nach Jonas. Sie lacht.
+
+„Jonas? Ja, der war am Donnerstag hier, von neun bis elf. Er kommt jede Woche. Er sitzt immer hinten und zeichnet die Gäste. Mich hat er auch gezeichnet. Das Bild ist wunderbar!“
+
+„Er zeichnet, und ich gebe ihm umsonst Bier“, sagt sie. „Der Junge ist ein Genie! Aber am Donnerstag war er traurig. Er hat gesagt: ‚Ich will aufhören, aber ich weiß nicht, wie.‘“
++ anker
+
+= museum: Das Museum am Telefon
+Du sprichst mit Frau Doktor Sommer. Sie ist die Expertin vom Museum.
+
+„Warum wollten Sie die Zeichnung prüfen?“, fragst du.
+
+„Weil sie zu gut ist“, sagt sie. „Herr Lindner ist über achtzig. Seine alten Bilder kenne ich gut. In den letzten Jahren waren sie nicht mehr so schön. Und jetzt gibt es plötzlich fünf neue Bilder, und alle sind wunderbar. Ich glaube, dass ein junger Mensch sie gemacht hat.“
+
+„Und jetzt?“
+
+„Jetzt ist die Zeichnung weg. Also kann ich nichts prüfen.“
++ gutachten
++ zweifel
+
+= ende-nachmittag: Am Abend
+Am Abend sitzt du allein im Büro. Morgen um Viertel nach elf kommen alle in das Haus von Herrn Lindner. Auch Martin Vogt kommt.
+
+Du öffnest dein Notizbuch. Jemand hat gelogen. Vielleicht haben sogar mehrere Leute gelogen. Aber nicht jeder, der lügt, ist auch ein Dieb.
+
+Was passt nicht zusammen?
+
+= samstag: Wieder im Flur
+Es ist Samstag, halb zehn. Frau Brandt öffnet dir die Tür. „Alle sind schon da“, sagt sie leise. „Herr Vogt sitzt im Wohnzimmer. Er denkt, dass das sein Haus ist!“
+
+Du hast bis Viertel nach elf Zeit. Dann musst du sagen, wer es war.
+~ Du stehst wieder im Flur. Was machst du jetzt?
++ samstag
+- 10 Mit Jonas sprechen (talk to Jonas) > jonas-samstag
+- 10 Mit Herrn Lindner sprechen (talk to Mr Lindner) > lindner-samstag
+- 10 Mit Vogt sprechen (talk to Vogt) > vogt-samstag
+- 10 Mit Clara sprechen (talk to Clara) > clara-samstag
+- 10 Frau Brandt nach der Nacht fragen (ask Mrs Brandt about the night) > brandt-nacht
+- 10 Frau Brandt nach den Codes fragen (ask Mrs Brandt about the codes) > brandt-codes !gaestecode
+- 10 Die Alarmanlage ansehen (look at the alarm system) > anlage
+- 10 Auf die Terrasse gehen (go out to the terrace) > terrasse
+- 10 Ins Atelier gehen (go to the studio) > atelier
+- 15 Die Bar im Hotel Krone anrufen (phone the bar at the Hotel Krone) > bar
+- 15 Das Gasthaus ‚Zum Anker‘ anrufen (phone the pub) > anker-telefon !anker
+- 10 Im Museum anrufen (phone the museum) > museum
+- 0 Alle ins Wohnzimmer rufen (call everybody to the living room) > ende-samstag
+
+= jonas-samstag: Jonas in der Küche
+Jonas sitzt allein in der Küche. Er sieht müde aus.
+~ Jonas sitzt immer noch in der Küche.
+- 5 „Sie haben die Bilder gezeichnet!“ (You drew the pictures!) > jonas-wahrheit ?faelschung
+- 5 „Sie waren am Donnerstag nicht im Bett.“ (You weren't in bed on Thursday.) > jonas-anker ?anker
+- 5 „Wo waren Sie am Donnerstagabend?“ (Where were you on Thursday evening?) > jonas-abend !anker
+- 5 „Zeigen Sie mir bitte Ihr Zimmer.“ (Please show me your room.) > jonas-zimmer
+- 0 Zurück in den Flur (back to the hall) > samstag
+
+= jonas-wahrheit: Die Wahrheit über die Bilder
+Jonas sagt lange nichts. Dann sagt er: „Ja. Alle fünf.“
+
+„Warum?“
+
+„Herr Lindner kann seit zwei Jahren nicht mehr zeichnen. Das macht ihn sehr traurig. Ich wollte ihm nur helfen. Aber dann hat Herr Vogt die Bilder gesehen. Er hat sie verkauft und mir Geld gegeben, 2.000 Euro für jedes Bild. Er hat gesagt: ‚Du darfst mit niemandem sprechen. Sonst muss Herr Lindner ins Gefängnis, und du auch.‘“
+
+Er sieht dich an. „Ich wollte aufhören. Aber ich habe nichts gestohlen!“
++ bezahlt
+
+= jonas-anker: Jonas und das Gasthaus
+„Woher wissen Sie das?“ Jonas wird rot. „Ja, ich war im ‚Anker‘. Von neun bis elf.“
+
+„Warum haben Sie gelogen?“
+
+„Ich habe Herrn Lindner versprochen, dass ich nachts im Haus bleibe. Und genau an diesem Abend kommt ein Dieb! Bitte sagen Sie es ihm nicht.“
++ anker-bestaetigt
+
+= lindner-samstag: Herr Lindner im Garten
+Herr Lindner steht im Garten. „Als ich jung war, habe ich diesen Garten jeden Tag gezeichnet“, sagt er.
+~ Herr Lindner steht immer noch im Garten.
+- 5 „Der ‚Winterhafen‘ ist nicht von Ihnen.“ (The 'Winterhafen' isn't yours.) > lindner-wahrheit ?faelschung
+- 5 „Wer kennt die Codes?“ (Who knows the codes?) > codes !gaestecode
+- 5 „Erzählen Sie mir von der Zeichnung.“ (Tell me about the drawing.) > lindner-bild
+- 0 Zurück in den Flur (back to the hall) > samstag
+
+= lindner-wahrheit: Die Wahrheit von Herrn Lindner
+Er sagt lange nichts. Dann zeigt er dir seine Hand. Sie zittert.
+
+„Seit der Operation kann ich nicht mehr zeichnen. Ich kann nicht einmal meinen Namen schreiben. Aber Jonas ist so gut! Er ist besser als ich damals. Dann hat Martin seine Bilder gesehen. Er hat gesagt: ‚Wir schreiben deinen Namen darunter. Das sieht niemand.‘ Und ich habe Ja gesagt.“
+
+„Weiß Clara das?“
+
+„Clara? Nein! Bitte sagen Sie ihr nichts.“
++ vorschlag
+
+= vogt-samstag: Vogt im Wohnzimmer
+Vogt sitzt auf dem Stuhl von Herrn Lindner. Er trinkt Kaffee.
+
+„Haben Sie Ihren Einbrecher?“, fragt er. „Ich muss um eins in Köln sein.“
+~ Vogt sieht schon wieder auf seine Uhr.
+- 5 „Was haben Sie am Donnerstag nach dem Essen gemacht?“ (What did you do on Thursday after dinner?) > vogt-abend
+- 5 „Wer bekommt jetzt das Geld?“ (Who gets the money now?) > vogt-geld !vertrag
+- 5 „Das Museum wollte das Bild prüfen, oder?“ (The museum wanted to check the picture, right?) > vogt-pruefung ?gutachten
+- 5 „Warum war Ihre Hose am Donnerstag nass?“ (Why were your trousers wet on Thursday?) > vogt-hose ?nasse-hose
+- 0 Zurück in den Flur (back to the hall) > samstag
+
+= vogt-hose: Vogt und die nasse Hose
+Vogt sagt nichts. Es ist ganz ruhig im Zimmer.
+
+„Meine Hose? Ach … ich habe geduscht. Das Bad im Hotel ist sehr klein.“
+
+„Sie duschen mit Hose?“
+
+„Was wollen Sie von mir?“, ruft er. Dann spricht er wieder leise. „Haben Sie einen Beweis? Nein? Dann lassen Sie mich in Ruhe.“
+
+= clara-samstag: Clara am Fenster
+Clara steht am Fenster. Heute hat sie kein Telefon in der Hand.
+~ Clara steht immer noch am Fenster.
+- 5 „Wo waren Sie am Donnerstag nach dem Essen?“ (Where were you on Thursday after dinner?) > clara-abend
+- 5 „Was steht im Vertrag?“ (What does the contract say?) > clara-vertrag !vertrag
+- 5 „Was wollte das Museum am Freitag machen?“ (What did the museum want to do on Friday?) > clara-pruefung
+- 5 „Wie geht es Ihrem Vater?“ (How is your father?) > clara-vater
+- 0 Zurück in den Flur (back to the hall) > samstag
+
+= ende-samstag: Alle im Wohnzimmer
+Alle sitzen im Wohnzimmer. Clara sitzt neben ihrem Vater. Jonas steht an der Wand. Frau Brandt hat einen Kuchen gemacht, aber niemand möchte essen. Vogt sieht auf seine Uhr.
+
+Deniz steht an der Tür.
+
+„Eine Person in diesem Zimmer hat die Zeichnung genommen“, sagst du. „Und ich weiß, wer es war.“
+
+= ende-gut: Der Fall ist gelöst
+Du zeigst deine drei Beweise, einen nach dem anderen. Martin Vogt wird immer nervöser.
+
+„Das ist nicht wahr!“, sagt er. Aber niemand glaubt ihm.
+
+„Geben Sie mir bitte Ihren Autoschlüssel“, sagt Deniz freundlich.
+
+Nach fünf Minuten kommt er zurück. Er hat eine lange Rolle in der Hand. In der Rolle ist der ‚Winterhafen‘.
+
+„Ich wollte ihn verbrennen“, sagt Vogt leise. „Aber ich konnte es nicht. Er ist zu schön.“
+
+= ende-knapp: Fast alles richtig
+„Das sind keine guten Beweise“, sagt Vogt.
+
+Er hat ein bisschen recht. Ein Beweis war nicht gut, aber die anderen sind genug. Deniz darf in das Auto von Vogt sehen. Dort findet er eine lange Rolle. In der Rolle ist der ‚Winterhafen‘.
+
+„Das war Glück“, sagt Deniz später zu dir. „Nächstes Mal brauchen wir bessere Beweise!“
+
+= ende-schwach: Nicht genug Beweise
+„Und das soll ein Beweis sein?“, fragt Vogt. Er steht auf und nimmt seinen Mantel. „Ich fahre jetzt nach Köln.“
+
+Du kannst nichts machen. Du siehst, wie er in sein Auto steigt. Du weißt, dass du recht hast. Aber du brauchst bessere Beweise.
+
+= ende-lindner: Das war falsch
+„Ich?“ Herr Lindner sieht dich traurig an. „Ich habe geschlafen. Und mit dieser Hand kann ich keine Tasse halten. Wie soll ich da einen Rahmen von der Wand nehmen?“
+
+Er hat ein Geheimnis, das stimmt. Aber er ist nicht der Dieb. Der richtige Dieb ist froh und geht nach Hause.
+
+= ende-clara: Das war falsch
+„Um halb elf war ich allein zu Hause, das stimmt“, sagt Clara. „Aber war der Dieb wirklich um halb elf hier? Frau Brandt hat das Glas viel früher gehört. Da habe ich mit dreißig Leuten gesungen!“
+
+Du siehst in dein Notizbuch. Etwas stimmt nicht mit der Uhr. Der richtige Dieb ist froh und geht nach Hause.
+
+= ende-jonas: Das war falsch
+„Ich war im ‚Anker‘!“, ruft Jonas. „Fragen Sie die Wirtin!“
+
+Deniz telefoniert kurz. „Das stimmt“, sagt er. „Von neun bis elf. Zwanzig Leute haben ihn gesehen.“
+
+Jonas hat gelogen, aber er hat nichts gestohlen. Der richtige Dieb ist froh und geht nach Hause.
+
+= ende-brandt: Das war falsch
+„Ich arbeite seit zwanzig Jahren hier!“, ruft Frau Brandt. „Und ich habe meinen eigenen Code. Warum soll ich Code 4 nehmen?“
+
+Das ist eine gute Frage. Frau Brandt ist sehr böse, und du bekommst nie wieder Kuchen. Der richtige Dieb ist froh und geht nach Hause.
+
+= wahrheit: Was wirklich passiert ist
+Viktor Lindner kann seit zwei Jahren nicht mehr zeichnen. Der Student Jonas hat die neuen Bilder gemacht. Martin Vogt hat sie mit dem Namen von Lindner verkauft.
+
+Am Donnerstag um fünf hat Clara Vogt angerufen. Sie hat gesagt, dass am Freitag eine Expertin kommt. Vogt hatte Angst. Die Expertin durfte das Bild nicht sehen!
+
+Nach dem Essen ist er ins Hotel gegangen. Später ist er im Regen zurückgekommen. Um 21:35 Uhr hat er mit Code 4 die Hintertür geöffnet. Er hat die Zeichnung genommen. Dann hat er die Scheibe kaputt gemacht. Alle sollten denken, dass ein Einbrecher da war. Aber er stand drinnen, und deshalb ist das Glas nach draußen gefallen.
+
+Um fünf nach zehn war er an der Bar, mit nasser Hose. Auf der Alarmanlage stand 22:35 Uhr, weil sie noch Sommerzeit hatte. Um diese Zeit war Vogt an der Bar. Das war für ihn ein großes Glück. Aber du hast auf die Uhr gesehen.
+
+Zwei Monate später hängt im Museum ein neues Bild: ein Hafen im Winter. Unter dem Bild steht ein neuer Name: Jonas Weber. Daneben steht ein alter Mann. Er sagt zu allen Leuten: „Das ist mein Schüler!“
+
+@ scheibe: Die Scheibe im Atelier
+Die Scheibe im Atelier ist kaputt. Aber im Atelier liegt kein Glas auf dem Boden. Niemand hat dort geputzt.
+
+@ rahmen: Der leere Rahmen
+Der Dieb hat die Zeichnung herausgenommen und den leeren Rahmen wieder an die Wand gehängt.
+
+@ staub: Staub auf dem Tisch
+Auf Lindners Stiften und Papier ist viel Staub. Aber die Zeichnung war erst im September fertig.
+
+@ protokoll: Die Zeiten der Alarmanlage
+Am Donnerstag: Um 22:35 Uhr öffnet jemand die Hintertür mit Code 4. Um 22:50 Uhr ist die Tür wieder zu. Vorher war nur Code 1 da, von 21:58 bis 22:02 Uhr.
+
+@ uhr: Zwei Uhren
+Die Alarmanlage zeigt eine Stunde mehr als meine Uhr. Am letzten Sonntag hat die Winterzeit angefangen.
+
+@ scherben: Glas auf der Terrasse
+Die Scherben liegen draußen auf der Terrasse. Der Boden vor der Treppe ist weich, aber es gibt keine Spur von Schuhen.
+
+@ zittern: Lindners Hand
+Lindners rechte Hand zittert stark. Er kann keine Tasse halten.
+
+@ eingriff (Aussage): Clara über die Hand ihres Vaters
+Lindner hatte vor zwei Jahren eine Operation an der rechten Hand. Er kann keine Tasse halten. Trotzdem gibt es fünf neue Bilder.
+
+@ lindner-satz (Aussage): Lindner über die Zeichnung
+„Vielleicht ist es gut, dass es weg ist.“
+
+@ gaestecode: Code 4
+Code 4 ist für Gäste. Nur Clara und Martin Vogt kennen ihn.
+
+@ klirren (Aussage): Frau Brandt hat Glas gehört
+Um zwanzig vor zehn hat Frau Brandt gehört, dass Glas kaputtgegangen ist. Sie weiß die Zeit genau. Um neun war sie mit dem Müll draußen.
+
+@ boden (Aussage): Der nasse Boden
+Am Freitagmorgen war der Boden an der Hintertür nass und schmutzig. Am Donnerstag nach dem Essen war er noch sauber.
+
+@ umschlag (Aussage): Das Geld von Jonas
+Jonas hatte letzte Woche einen Umschlag mit 2.000 Euro in seinem Zimmer.
+
+@ jonas-aussage (Aussage): Jonas über den Abend
+Jonas sagt: Er ist um neun ins Bett gegangen und war die ganze Nacht im Haus.
+
+@ skizzen: Die Blätter unter der Decke
+Jonas versteckt in seinem Zimmer viele Zeichnungen vom ‚Winterhafen‘. Jede ist ein bisschen besser als die letzte.
+
+@ vogt-aussage (Aussage): Vogt über den Abend
+Vogt sagt: Er war im Hotel, bevor der Regen kam. Danach hat er das Hotel nicht mehr verlassen.
+
+@ vertrag: Punkt 7 im Vertrag
+Wenn jemand die Zeichnung stiehlt, bekommt die Galerie Vogt das Geld von der Versicherung.
+
+@ vogt-pruefung-aussage (Aussage): Vogt über die Expertin
+Vogt sagt: Er hat erst am Freitagmorgen von der Expertin gehört.
+
+@ nasse-hose (Aussage): Vogts nasse Hose
+Emil von der Bar sagt: Am Donnerstag um fünf nach zehn war Vogts Hose nass. Es hat von halb neun bis zehn geregnet.
+
+@ bar-zeit (Aussage): Vogt an der Bar
+Vogt war am Donnerstag von fünf nach zehn bis halb zwölf an der Bar. Emil hat ihn gesehen.
+
+@ clara-aussage (Aussage): Clara über den Abend
+Clara hat von halb neun bis zehn im Chor gesungen. Dreißig Leute haben sie gesehen. Nach zehn war sie allein zu Hause.
+
+@ gutachten: Die Expertin vom Museum
+Am Freitag um zehn wollte eine Expertin prüfen, ob die Zeichnung wirklich von Lindner ist.
+
+@ anruf (Aussage): Das Telefonat am Donnerstag
+Clara hat Vogt am Donnerstag um fünf angerufen. Sie hat ihm von der Expertin erzählt.
+
+@ zweifel (Aussage): Die Bilder sind zu gut
+Die Expertin glaubt: Ein junger Mensch hat die fünf neuen Bilder gemacht.
+
+@ anker (Aussage): Jonas im Gasthaus
+Jonas war am Donnerstag von neun bis elf im Gasthaus ‚Zum Anker‘. Er zeichnet dort die Gäste, und er zeichnet sehr gut.
+
+@ samstag: Um Viertel nach elf
+Um Viertel nach elf kommen alle ins Wohnzimmer. Dann muss ich sagen, wer es war.
+
+@ bezahlt (Aussage): Das Geld kam von Vogt
+Jonas hat die fünf neuen Bilder gezeichnet. Vogt hat das gewusst und ihm Geld gegeben. Jonas durfte mit niemandem sprechen.
+
+@ anker-bestaetigt (Aussage): Jonas sagt die Wahrheit
+Jonas war im ‚Anker‘. Er hat gelogen, weil Lindner das nicht wissen soll.
+
+@ vorschlag (Aussage): Es war Vogts Idee
+Lindner sagt: Vogt hatte die Idee. Er wollte Lindners Namen unter die Bilder von Jonas schreiben.
+
+@ gespielt: Es gab keinen Einbrecher
+Jemand hat die Scheibe von innen kaputt gemacht. Er war schon im Haus. Alle sollten an einen Einbrecher glauben.
+
+@ echte-zeit: Die richtige Zeit
+Die Uhr der Alarmanlage ist falsch. Der Dieb kam nicht um 22:35 Uhr, sondern um 21:35 Uhr.
+
+@ faelschung: Wer hat gezeichnet?
+Lindner kann nicht mehr zeichnen. Der ‚Winterhafen‘ ist von Jonas.
+
+@ motiv: Das Motiv
+Die Expertin durfte das Bild nicht sehen. Sonst wissen alle, dass es nicht von Lindner ist. Der Dieb hat die Wahrheit gekannt und hatte Angst.
+
+@ vogt-luege: Vogt war draußen
+Vogt hat gelogen. Seine Hose war nass. Also war er draußen, als es geregnet hat: zwischen halb neun und zehn.
+
+@ vogt-wusste: Vogt hat es schon gewusst
+Vogt hat gelogen. Er hat schon am Donnerstag gewusst, dass die Expertin kommt.
+
+@ jonas-luege: Jonas war nicht im Haus
+Jonas hat gelogen. Aber er ist nicht der Dieb: Er war von neun bis elf im Gasthaus.
+
+@ clara-frei: Clara war es nicht
+Der Dieb kam um 21:35 Uhr. Da hat Clara mit dreißig Leuten gesungen.
+
+@ nur-vogt: Nur eine Person ist noch da
+Der Dieb hat Code 4 benutzt. Nur Clara und Vogt kennen ihn, und Clara war es nicht.
+
+& scheibe + scherben = gespielt
+Jemand macht von draußen eine Scheibe kaputt. Dann fällt das Glas nach drinnen. Aber hier liegt es draußen!
+
+& protokoll + uhr = echte-zeit
+Natürlich! Die Alarmanlage hat noch Sommerzeit. Es war eine Stunde früher.
+
+& protokoll + klirren = echte-zeit
+Frau Brandt war um neun mit dem Müll draußen. Aber auf der Alarmanlage steht zehn Uhr! Die Uhr ist falsch, sie hat noch Sommerzeit.
+
+& zittern + skizzen = faelschung
+Lindner kann nicht mehr zeichnen, und Jonas zeichnet immer wieder den gleichen Hafen. Jetzt ist alles klar.
+
+& staub + skizzen = faelschung
+An Lindners Tisch arbeitet niemand mehr, und Jonas zeichnet immer wieder den gleichen Hafen. Jetzt ist alles klar.
+
+& eingriff + skizzen = faelschung
+Lindners Hand ist krank, und Jonas zeichnet immer wieder den gleichen Hafen. Jetzt ist alles klar.
+
+& zittern + anker = faelschung
+Lindner kann nicht mehr zeichnen. Aber in seinem Haus wohnt jemand, der es sehr gut kann.
+
+& eingriff + anker = faelschung
+Lindner kann nicht mehr zeichnen. Aber in seinem Haus wohnt jemand, der es sehr gut kann.
+
+& staub + anker = faelschung
+An Lindners Tisch arbeitet niemand mehr. Aber in seinem Haus wohnt jemand, der sehr gut zeichnet.
+
+& zittern + zweifel = faelschung
+Mit dieser Hand kann man nicht zeichnen. Es war ein junger Mensch. Und Jonas wohnt im Haus und studiert Kunst!
+
+& skizzen + zweifel = faelschung
+Die Expertin hat recht: Ein junger Mensch hat die Bilder gemacht. Es war Jonas.
+
+& faelschung + gutachten = motiv
+Der Dieb wollte das Bild gar nicht haben. Er wollte nur, dass die Expertin es nicht sieht!
+
+& vogt-aussage + nasse-hose = vogt-luege
+Er war den ganzen Abend im Hotel? Dann wird man nicht nass!
+
+& vogt-pruefung-aussage + anruf = vogt-wusste
+Aber Clara hat es ihm doch am Donnerstag am Telefon gesagt!
+
+& jonas-aussage + anker = jonas-luege
+Er war im Bett und im Gasthaus? Das geht nicht!
+
+& clara-aussage + echte-zeit = clara-frei
+Um 22:35 Uhr war Clara allein. Aber der Dieb kam eine Stunde früher!
+
+& gaestecode + clara-frei = nur-vogt
+Zwei Personen kennen Code 4. Aber eine von ihnen hat gerade gesungen.

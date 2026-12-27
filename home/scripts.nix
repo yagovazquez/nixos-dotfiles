@@ -1,7 +1,13 @@
-{ pkgs, config, ... }:
+{ pkgs, config, lib, ... }:
 
 {
-  home.packages = [
+  options.my.dictionary = lib.mkOption {
+    type = lib.types.nullOr lib.types.str;
+    default = null;
+    description = "The only sdcv dictionary Super+L looks in; null means all of them.";
+  };
+
+  config.home.packages = [
     (pkgs.writeShellApplication {
       name = "rofi-power";
       runtimeInputs = with pkgs; [ rofi swaylock hyprland ];
@@ -37,7 +43,7 @@
           --override font_size=''${font_size} \
           --override foreground=''${fg_color} \
           --override background=''${bg_color} \
-          bash -lc 'sdcv -n --utf8-output \"$word\" | less -R' ]])"
+          bash -lc 'sdcv -n ${lib.optionalString (config.my.dictionary != null) "-u ${config.my.dictionary} "}--utf8-output \"$word\" | less -R' ]])"
       '';
     })
 
