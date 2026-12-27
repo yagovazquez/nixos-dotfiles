@@ -19,7 +19,8 @@ CREATE TABLE trackers (
   name TEXT NOT NULL UNIQUE COLLATE NOCASE,
   unit TEXT NOT NULL DEFAULT 'min',
   color TEXT NOT NULL DEFAULT 'green',
-  goal REAL
+  goal REAL,
+  open TEXT
 );
 CREATE TABLE activities (
   id INTEGER PRIMARY KEY,
@@ -61,6 +62,7 @@ class Tracker:
     unit: str
     color: str
     goal: float | None
+    open: str | None  # what the o key starts
     activities: list[Activity]
 
     @property
@@ -99,6 +101,9 @@ class Store:
             self.save_tracker(None, "German", ["Video", "Podcast"], anki=True)
         elif version > 1:
             raise TrackerError(f"{path} was made by a newer version of tracker")
+        elif "open" not in [c[1] for c in self.db.execute("PRAGMA table_info(trackers)")]:
+            # Older versions ignore the column, so user_version stays at 1.
+            self.db.execute("ALTER TABLE trackers ADD COLUMN open TEXT")
 
     def close(self):
         self.db.close()
@@ -117,10 +122,10 @@ class Store:
             activities[tid].append(Activity(*row, json.loads(config)))
         return [
             Tracker(*row, activities[row[0]])
-            for row in self.db.execute("SELECT id, name, unit, color, goal FROM trackers ORDER BY id")
+            for row in self.db.execute("SELECT id, name, unit, color, goal, open FROM trackers ORDER BY id")
         ]
 
-    def save_tracker(self, tracker, name, activities, unit="min", color="green", goal=None, anki=False):
+    def save_tracker(self, tracker, name, activities, unit="min", color="green", goal=None, anki=False, open=None):
         """Create a tracker (tracker=None) or change one. Returns its id.
 
         `activities` are the hand-logged ones. Swapping exactly one name for
@@ -151,8 +156,8 @@ class Store:
         with self.db:
             if tracker is None:
                 tid = self.db.execute(
-                    "INSERT INTO trackers (name, unit, color, goal) VALUES (?, ?, ?, ?)",
-                    (name, unit, color, goal),
+                    "INSERT INTO trackers (name, unit, color, goal, open) VALUES (?, ?, ?, ?, ?)",
+                    (name, unit, color, goal, open),
                 ).lastrowid
                 manual, had_anki = {}, None
             else:
@@ -162,8 +167,8 @@ class Store:
                 if unit != tracker.unit and self._count("tracker_id", tid):
                     raise TrackerError(f"It already has entries in {tracker.unit}, so the unit can't change")
                 self.db.execute(
-                    "UPDATE trackers SET name = ?, unit = ?, color = ?, goal = ? WHERE id = ?",
-                    (name, unit, color, goal, tid),
+                    "UPDATE trackers SET name = ?, unit = ?, color = ?, goal = ?, open = ? WHERE id = ?",
+                    (name, unit, color, goal, open, tid),
                 )
 
             if had_anki and not anki:

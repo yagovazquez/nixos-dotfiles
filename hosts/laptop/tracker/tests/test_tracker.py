@@ -6,7 +6,7 @@ import pytest
 
 from tracker import anki, cli
 from tracker.app import AddEntry, Confirm, Decks, EditTracker, Heatmap, Main, TrackerApp
-from tracker.db import Store, TrackerError
+from tracker.db import SCHEMA, Store, TrackerError
 from tracker.stats import Library, Scale, average, fmt, parse_amount, parse_day, streaks
 
 D = timedelta(days=1)
@@ -249,6 +249,56 @@ async def test_app_notices_outside_changes(store, collection):
         review(collection[1], today, 10, minutes=3)
         app.screen.poll()
         assert app.screen.views[0].totals()[today] == pytest.approx(15)
+
+
+async def test_open_key(store, tmp_path):
+    out = tmp_path / "opened"
+    script = tmp_path / "with spaces"
+    script.write_text(f"#!/bin/sh\ntouch '{out}'\n")
+    script.chmod(0o755)
+    broken = tmp_path / "broken"
+    broken.write_text("#!/bin/sh\necho 'already running' >&2\nexit 1\n")
+    broken.chmod(0o755)
+    app = TrackerApp(Library(store))
+    async with app.run_test(size=(120, 45)) as pilot:
+        await pilot.pause()
+        said = lambda: [n.message for n in app._notifications]
+        assert "open" not in {b.binding.action for b in app.screen.active_bindings.values() if b.enabled}
+        await pilot.press("o")
+        assert not said()  # nothing to open yet
+
+        await pilot.press("e")
+        app.screen.query_one("#open").value = str(script)
+        await pilot.press("ctrl+s")
+        await pilot.pause()
+        assert store.trackers()[0].open == str(script)
+        assert "open" in {b.binding.action for b in app.screen.active_bindings.values() if b.enabled}
+        await pilot.press("o")
+        await pilot.pause(1)
+        assert out.exists()
+
+        for target, message in ((str(broken), "already running"), (str(tmp_path / "gone"), "Couldn't open it"), ("'", "Couldn't open it")):
+            t = store.trackers()[0]
+            store.save_tracker(t, t.name, [a.name for a in t.manual], anki=True, open=target)
+            app.screen.reload()
+            await pilot.press("o")
+            await pilot.pause(2.8 if target == str(broken) else 0.1)
+            assert any(message in m for m in said()), said()
+
+
+def test_old_database_gets_the_open_column(tmp_path):
+    path = tmp_path / "old.db"
+    db = sqlite3.connect(path)
+    db.executescript(SCHEMA.replace(",\n  open TEXT", ""))
+    db.execute("INSERT INTO trackers (name) VALUES ('Old')")
+    db.commit()
+    for _ in range(2):
+        s = Store(path)
+        assert [(t.name, t.open) for t in s.trackers()] == [("Old", None)]
+        s.close()
+    # The version installed before this one still works with it.
+    db.execute("INSERT INTO trackers (name, unit, color, goal) VALUES ('New', 'min', 'blue', 5)")
+    db.close()
 
 
 @pytest.mark.parametrize("size", [(200, 50), (82, 40), (40, 20), (12, 6)])

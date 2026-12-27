@@ -1,6 +1,9 @@
 """The full-screen app."""
 
 import os
+import shlex
+import subprocess
+import tempfile
 from datetime import date, timedelta
 
 from rich.text import Text
@@ -45,6 +48,21 @@ def shade(color, level):
         return RAISED
     amount = (0.3, 0.47, 0.64, 0.82, 1)[level - 1]
     return Color.parse(RAISED).blend(Color.parse(PALETTE[color]), amount).hex6
+
+
+def start(target):
+    """Start a program, file path (spaces are fine) or link on its own, so that it
+    outlives this window. Returns the process and the file with its errors."""
+    path = os.path.expanduser(target)
+    if "://" in target:
+        command = ["xdg-open", target]
+    elif os.path.isfile(path):
+        command = [path] if os.access(path, os.X_OK) else ["xdg-open", path]
+    else:
+        command = shlex.split(path)
+    errors = tempfile.TemporaryFile()
+    return subprocess.Popen(command, stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL, stderr=errors,
+                            start_new_session=True), errors
 
 
 def bar(value, biggest, width):
@@ -261,6 +279,8 @@ class EditTracker(Dialog):
         yield Label("Color")
         yield Select([(Text(f"■ {c}", PALETTE[c]), c) for c in COLORS], value=color, allow_blank=False, id="color")
         yield Checkbox("Count Anki reviews", bool(t and t.anki), id="anki")
+        yield Label("What o opens: a program, file or link (optional)")
+        yield Input(t.open or "" if t else "", placeholder="none", id="open")
         with Horizontal(classes="buttons"):
             yield Button("Save", id="save", variant="primary")
             yield Button("Cancel", id="cancel")
@@ -283,6 +303,7 @@ class EditTracker(Dialog):
                 self.query_one("#color", Select).value,
                 parse_amount(value["goal"], unit) if value["goal"] else None,
                 self.query_one("#anki", Checkbox).value,
+                value["open"] or None,
             )
         except TrackerError as e:
             return self.fail(e)
@@ -344,6 +365,7 @@ class Main(Screen):
         Binding("e", "edit", "Edit"),
         Binding("d", "decks", "Decks"),
         Binding("t", "today", "Today"),
+        Binding("o", "open", "Open"),
         Binding("q", "app.quit", "Quit"),
         Binding("left,h", "move(-7)", show=False),
         Binding("right,l", "move(7)", show=False),
@@ -414,6 +436,7 @@ class Main(Screen):
             tabs.append(f" {v.name} ", style)
             tabs.append(" ")
         self.query_one("#tabs", Static).update(tabs)
+        self.refresh_bindings()
         for selector in ("#year", "#details"):
             self.query_one(selector).display = bool(self.views)
         if not self.views:
@@ -562,6 +585,27 @@ class Main(Screen):
         if not self.store.entries_on(self.day, self.tracker):
             return self.notify("Nothing logged by hand on this day")
         self.app.push_screen(RemoveEntries(self.store, self.tracker, self.day), self.done)
+
+    def check_action(self, action, parameters):
+        """Only offer o where there is something to open."""
+        return action != "open" or bool(hasattr(self, "views") and self.tracker and self.tracker.open)
+
+    def action_open(self):
+        name = self.tracker.name
+        try:
+            process, errors = start(self.tracker.open)
+        except (OSError, ValueError) as e:
+            return self.notify(f"Couldn't open it: {e}. Press e to change it.", severity="error", markup=False)
+        self.notify(f"Opening {name}…", markup=False)
+
+        def check():
+            if process.poll():
+                errors.seek(0)
+                lines = errors.read().decode(errors="replace").strip().splitlines()
+                self.notify(lines[-1] if lines else "It closed with an error", severity="error", markup=False)
+            errors.close()
+
+        self.set_timer(2.5, check)
 
     def action_new(self):
         self.app.push_screen(EditTracker(self.store), self.edited)
