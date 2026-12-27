@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <rect x="6" y="6" width="116" height="116" rx="26" fill="#1b2130"/>
+  <rect x="7.5" y="7.5" width="113" height="113" rx="24.5" fill="none" stroke="#fff" stroke-opacity=".25" stroke-width="3"/>
+  <rect x="25" y="25" width="16.5" height="16.5" rx="4" fill="#2f3a4a"/>
+  <rect x="45.5" y="25" width="16.5" height="16.5" rx="4" fill="#2c6b45"/>
+  <rect x="66" y="25" width="16.5" height="16.5" rx="4" fill="#46a35c"/>
+  <rect x="86.5" y="25" width="16.5" height="16.5" rx="4" fill="#2c6b45"/>
+  <rect x="25" y="45.5" width="16.5" height="16.5" rx="4" fill="#2c6b45"/>
+  <rect x="45.5" y="45.5" width="16.5" height="16.5" rx="4" fill="#8fdc7e"/>
+  <rect x="66" y="45.5" width="16.5" height="16.5" rx="4" fill="#2c6b45"/>
+  <rect x="86.5" y="45.5" width="16.5" height="16.5" rx="4" fill="#46a35c"/>
+  <rect x="25" y="66" width="16.5" height="16.5" rx="4" fill="#46a35c"/>
+  <rect x="45.5" y="66" width="16.5" height="16.5" rx="4" fill="#2c6b45"/>
+  <rect x="66" y="66" width="16.5" height="16.5" rx="4" fill="#8fdc7e"/>
+  <rect x="86.5" y="66" width="16.5" height="16.5" rx="4" fill="#8fdc7e"/>
+  <rect x="25" y="86.5" width="16.5" height="16.5" rx="4" fill="#2f3a4a"/>
+  <rect x="45.5" y="86.5" width="16.5" height="16.5" rx="4" fill="#46a35c"/>
+  <rect x="66" y="86.5" width="16.5" height="16.5" rx="4" fill="#8fdc7e"/>
+  <rect x="86.5" y="86.5" width="16.5" height="16.5" rx="4" fill="#8fdc7e"/>
+</svg>

@@ -36,6 +36,19 @@ in
     })
   ];
 
+  # For the launcher (Super+P).
+  xdg.desktopEntries.tracker = {
+    name = "Tracker";
+    comment = "Study time and habits";
+    exec = "tracker-window";
+    icon = "${../icons/tracker.svg}";
+    categories = [ "Utility" ];
+    settings = {
+      Keywords = "habits;heatmap;";
+      StartupWMClass = "tracker";
+    };
+  };
+
   my.hyprland.extraConfig = ''
 
     -- Tracker (hosts/laptop/tracker/home.nix)

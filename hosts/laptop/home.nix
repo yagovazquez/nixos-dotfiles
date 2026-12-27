@@ -1,5 +1,5 @@
 # LAPTOP ONLY home-manager config, layered on top of the shared home/home.nix.
-{ pkgs, ... }:
+{ config, pkgs, ... }:
 
 {
   imports = [ ./power.nix ./screen-record.nix ./tracker/home.nix ./german/home.nix ];
@@ -33,6 +33,17 @@
       '';
     })
   ];
+
+  # Launcher entry (Super+P) for a program that lives with its Anki decks, not
+  # in this repo. It opens in the browser.
+  xdg.desktopEntries.daily-english = {
+    name = "Daily English";
+    comment = "Shadowing and pronunciation practice";
+    exec = "\"${config.home.homeDirectory}/Desktop/Documents/anki things/english/start-daily-english\"";
+    icon = "${./icons/daily-english.svg}";
+    categories = [ "Education" ];
+    settings.Keywords = "inglés;shadowing;pronunciation;";
+  };
 
   # Start Sunshine on the PC before opening Moonlight (hosts/pc/remote.nix).
   programs.zsh.shellAliases.empezar = "ssh pc start-sunshine";
