@@ -197,10 +197,10 @@ hl.bind(mainMod .. " + SHIFT + down", hl.dsp.window.move({ direction = "d" }))
 -- Workspaces (Using standard Lua loop to replace repetitive bindings)
 for i = 1, 9 do
     hl.bind(mainMod .. " + " .. tostring(i), hl.dsp.focus({ workspace = tostring(i) }))
-    hl.bind(mainMod .. " + SHIFT + " .. tostring(i), hl.dsp.window.move({ workspace = tostring(i), silent = true }))
+    hl.bind(mainMod .. " + SHIFT + " .. tostring(i), hl.dsp.window.move({ workspace = tostring(i), follow = false }))
 end
 hl.bind(mainMod .. " + 0", hl.dsp.focus({ workspace = "10" }))
-hl.bind(mainMod .. " + SHIFT + 0", hl.dsp.window.move({ workspace = "10", silent = true }))
+hl.bind(mainMod .. " + SHIFT + 0", hl.dsp.window.move({ workspace = "10", follow = false }))
 
 -- Special workspace
 hl.bind(mainMod .. " + S", hl.dsp.focus({ workspace = "special:magic" }))
