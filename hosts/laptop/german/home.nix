@@ -1,5 +1,5 @@
-# Installs `german` (see ./default.nix) and its games: `artikel` (der/die/das)
-# and `detektiv` (detective stories). They open from the launcher, Super+P.
+# Installs `german` (see ./default.nix) and its games: `artikel` (der/die/das),
+# `detektiv` (detective stories) and `luecken` (sentences with gaps). They open from the launcher, Super+P.
 # Super+Shift+L looks a German word up; Super+L is only for English here.
 { config, lib, pkgs, unstablePkgs, ... }:
 
@@ -45,6 +45,7 @@ in
     (window "german" "export GERMAN_WINDOW=1; exec kitty --class german --title German german")
     (window "artikel" "exec kitty --class artikel --title 'Der Die Das' -o font_size=17 artikel")
     (window "detektiv" "exec kitty --class detektiv --title Detektiv -o font_size=15 detektiv")
+    (window "luecken" "exec kitty --class luecken --title Lückentext -o font_size=16 luecken")
 
     # Like float-sdcv-kitty (home/scripts.nix), with the dictionary of `german`.
     (pkgs.writeShellApplication {
@@ -101,6 +102,18 @@ in
     };
   };
 
+  xdg.desktopEntries.luecken = {
+    name = "Lückentext";
+    comment = "Fill the gaps in German sentences";
+    exec = "luecken-window";
+    icon = "${../icons/luecken.svg}";
+    categories = [ "Education" "Game" ];
+    settings = {
+      Keywords = "german;deutsch;cloze;clozemaster;sentences;frases;";
+      StartupWMClass = "luecken";
+    };
+  };
+
   # AnkiConnect lets `german` add cards through Anki itself while it's open.
   # It only listens on this machine (127.0.0.1:8766). `recursive` keeps the
   # folder writable, because Anki stores the add-on's settings in it.
@@ -131,6 +144,13 @@ in
         match = { class = "^(detektiv)$" },
         float = true,
         size = "1180 740",
+        center = true,
+    })
+    hl.window_rule({
+        name = "luecken",
+        match = { class = "^(luecken)$" },
+        float = true,
+        size = "1100 640",
         center = true,
     })
     hl.window_rule({

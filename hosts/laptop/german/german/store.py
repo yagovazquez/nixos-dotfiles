@@ -16,6 +16,9 @@ CREATE TABLE IF NOT EXISTS video (id TEXT PRIMARY KEY, title TEXT, duration INTE
 CREATE TABLE IF NOT EXISTS noun (
     word TEXT PRIMARY KEY, box INTEGER NOT NULL, due TEXT NOT NULL, seen INTEGER NOT NULL, missed INTEGER NOT NULL
 );
+CREATE TABLE IF NOT EXISTS cloze (
+    word TEXT PRIMARY KEY, box INTEGER NOT NULL, due TEXT NOT NULL, seen INTEGER NOT NULL, missed INTEGER NOT NULL
+);
 CREATE TABLE IF NOT EXISTS round (id INTEGER PRIMARY KEY, at REAL, score INTEGER, answers INTEGER, correct INTEGER);
 """
 
@@ -101,6 +104,13 @@ class Store:
 
     def save_noun(self, word, box, due, seen, missed):
         self.db.execute("INSERT OR REPLACE INTO noun VALUES (?, ?, ?, ?, ?)", (word, box, due, seen, missed))
+
+    def clozes(self):
+        """The same for the sentences with gaps."""
+        return {word: tuple(row) for word, *row in self.db.execute("SELECT word, box, due, seen, missed FROM cloze")}
+
+    def save_cloze(self, word, box, due, seen, missed):
+        self.db.execute("INSERT OR REPLACE INTO cloze VALUES (?, ?, ?, ?, ?)", (word, box, due, seen, missed))
 
     def add_round(self, score, answers, correct):
         self.db.execute(

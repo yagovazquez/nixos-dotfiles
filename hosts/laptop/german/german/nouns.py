@@ -39,6 +39,10 @@ class Noun:
         return ARTICLES[self.gender]
 
     @property
+    def answer(self):
+        return self.gender
+
+    @property
     def title(self):
         return f"{self.article} {self.word}"
 

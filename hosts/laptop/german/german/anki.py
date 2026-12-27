@@ -72,6 +72,12 @@ def definitions(path=None):
     return list({word: (word, definition) for word, definition, *_ in reversed(cards)}.values())[::-1]
 
 
+def learning(path=None):
+    """The words of your German decks that you don't know well yet, the weakest first."""
+    cards = [c for c in _cards(path) if c[2] < 21 and c[3] not in (0, -1)]  # not new, not suspended
+    return list(dict.fromkeys(word for word, *_ in sorted(cards, key=lambda c: c[2])))
+
+
 def _cards(path):
     """[(word, definitions, interval, queue)]"""
     path = path or collection()

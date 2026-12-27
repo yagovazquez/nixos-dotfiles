@@ -45,11 +45,15 @@ class AskLink(ModalScreen):
 
 
 class Setup(Screen):
-    """Only the first time: gets the dictionary."""
+    """Only the first time: gets the dictionary, or whatever `install` gets."""
+
+    def __init__(self, title="getting the German dictionary (100 MB, once)", install=None):
+        super().__init__()
+        self.title_text, self.installer = title, install or dictionary.install
 
     def compose(self) -> ComposeResult:
         with Vertical(id="dialog"):
-            yield Label("First time: getting the German dictionary (100 MB, once)")
+            yield Label(f"First time: {self.title_text}")
             yield Label("", id="step")
             yield ProgressBar(total=1, show_eta=False)
 
@@ -61,7 +65,7 @@ class Setup(Screen):
             self.app.call_from_thread(self.show, step, done)
 
         try:
-            await asyncio.to_thread(dictionary.install, progress)
+            await asyncio.to_thread(self.installer, progress)
         except GermanError as e:
             self.app.exit(message=str(e), return_code=1)
         else:

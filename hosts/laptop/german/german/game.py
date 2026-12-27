@@ -1,4 +1,7 @@
-"""The rules of the gender game: which noun comes next and when it returns."""
+"""The rules both quizzes share: which question comes next and when it returns.
+
+A question has a `word`, to remember it by, and an `answer`.
+"""
 
 import random
 from dataclasses import dataclass
@@ -22,8 +25,8 @@ class Progress:
 class Game:
     """One round. `nouns` come in the order they should be learned."""
 
-    def __init__(self, nouns, progress, today, save=lambda word, progress: None, rng=None):
-        self.today, self.save, self.random = today, save, rng or random.Random()
+    def __init__(self, nouns, progress, today, save=lambda word, progress: None, rng=None, quick=QUICK):
+        self.today, self.save, self.random, self.quick = today, save, rng or random.Random(), quick
         self.progress = progress
         self.nouns = {n.word: n for n in reversed(nouns)}
         known = [n for n in self.nouns.values() if n.word in progress and progress[n.word].box != HIDDEN]
@@ -78,10 +81,10 @@ class Game:
     def _later(self, noun, turns):
         self.again.append((self.turn + turns, noun))
 
-    def answer(self, gender, seconds):
+    def answer(self, chosen, seconds):
         """True if it's right. Only the first answer to each noun scores."""
         noun, word = self.current, self.current.word
-        right, first = gender == noun.gender, word not in self.first
+        right, first = chosen == noun.answer, word not in self.first
         state = self.progress.get(word)
         new = state is None
         state = state or Progress()
@@ -94,8 +97,8 @@ class Game:
             if first:
                 self.score += 10 * self.bonus
                 if new:
-                    state.box = 2 if seconds < QUICK else 1  # one in three guesses is right
-                elif word in self.due_words and seconds < 2 * QUICK:
+                    state.box = 2 if seconds < self.quick else 1  # one in three guesses is right
+                elif word in self.due_words and seconds < 2 * self.quick:
                     state.box = min(state.box + 1, len(INTERVALS) - 1)
                 if new or word in self.due_words:
                     self._schedule(state)
