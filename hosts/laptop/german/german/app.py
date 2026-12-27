@@ -3,16 +3,15 @@ from functools import partial
 
 from textual.app import App, ComposeResult
 from textual.binding import Binding
-from textual.color import Color
 from textual.containers import Vertical
 from textual.screen import ModalScreen, Screen
-from textual.theme import Theme
 from textual.widgets import DataTable, Footer, Input, Label, ProgressBar, Static
 
 from . import anki, dictionary, session, usage, window, youtube
 from .paths import GermanError
 from .session import COLORS
 from .store import Store
+from .theme import stylix
 
 ARTICLE_COLORS = {"der": COLORS["blue"], "die": COLORS["red"], "das": COLORS["green"]}
 
@@ -304,12 +303,7 @@ class GermanApp(App):
     def __init__(self, video=None):
         super().__init__()
         self.video, self.single, self.sending = video, bool(video), False
-        self.register_theme(Theme(
-            name="stylix", dark=Color.parse(COLORS["bg"]).brightness < 0.5, primary=COLORS["blue"],
-            secondary=COLORS["purple"], accent=COLORS["orange"], success=COLORS["green"], warning=COLORS["yellow"],
-            error=COLORS["red"], foreground=COLORS["fg"], background=COLORS["bg"], surface=COLORS["bg"],
-            panel=COLORS["raised"],
-        ))
+        self.register_theme(stylix())
         self.theme = "stylix"
 
     def on_mount(self):

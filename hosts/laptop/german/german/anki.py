@@ -57,10 +57,27 @@ def words_in(text):
 
 def studied(path=None):
     """{word: "known" or "deck"} for your German decks; "known" is a mature card."""
+    result = {}
+    for word, _, interval, queue in _cards(path):
+        if interval >= 21 or queue == -1 or result.get(word) == "known":
+            result[word] = "known"
+        else:
+            result[word] = "deck"
+    return result
+
+
+def definitions(path=None):
+    """[(word, its definitions)] for your German decks, the best known first."""
+    cards = sorted(_cards(path), key=lambda c: -c[2])
+    return list({word: (word, definition) for word, definition, *_ in reversed(cards)}.values())[::-1]
+
+
+def _cards(path):
+    """[(word, definitions, interval, queue)]"""
     path = path or collection()
     if not path or not path.exists():
-        return {}
-    result = {}
+        return []
+    result = []
     try:
         with tempfile.TemporaryDirectory(prefix="german-", dir=os.environ.get("XDG_RUNTIME_DIR")) as tmp:
             for suffix in ("", "-wal"):
@@ -75,11 +92,10 @@ def studied(path=None):
                         "SELECT n.flds, c.ivl, c.queue FROM cards c JOIN notes n ON n.id = c.nid"
                         " WHERE CASE WHEN c.odid THEN c.odid ELSE c.did END = ?", (deck,)
                     ):
-                        for word in words_in(fields.split("\x1f")[GERMAN_DECKS.get(top, 0)]):
-                            if interval >= 21 or queue == -1 or result.get(word) == "known":
-                                result[word] = "known"
-                            else:
-                                result[word] = "deck"
+                        fields = fields.split("\x1f")
+                        definition = " | ".join(f for f in fields[7:10] if f) if top == "Refold DE1K" else ""
+                        for word in words_in(fields[GERMAN_DECKS.get(top, 0)]):
+                            result.append((word, definition, interval, queue))
     except (sqlite3.Error, OSError) as e:
         raise GermanError(f"Couldn't read Anki: {e}") from e
     return result

@@ -1,5 +1,5 @@
-# Installs `german` (see ./default.nix); Super+D opens it, or goes to it if
-# it's already open.
+# Installs `german` (see ./default.nix), opened with Super+D, and `artikel`, the
+# der/die/das game, with Super+Shift+D.
 { config, lib, pkgs, unstablePkgs, ... }:
 
 let
@@ -19,6 +19,20 @@ let
     mv config.json $out/config.json
   '';
 
+  # `<name>-window`: opens the program, or goes to it if it's already open.
+  window = name: open: pkgs.writeShellApplication {
+    name = "${name}-window";
+    runtimeInputs = with pkgs; [ german kitty hyprland jq ];
+    runtimeEnv = theme;
+    text = ''
+      if hyprctl clients -j | jq -e 'any(.class == "${name}")' >/dev/null; then
+        hyprctl dispatch "hl.dsp.focus({ window = 'class:^(${name})$' })"
+      else
+        ${open}
+      fi
+    '';
+  };
+
   # What Hyprland starts doesn't get the shell's NIX_THEME_* (home/theme.nix).
   theme = lib.filterAttrs (name: _: lib.hasPrefix "NIX_THEME_" name) config.home.sessionVariables;
 in
@@ -26,19 +40,9 @@ in
   home.packages = [
     german
 
-    (pkgs.writeShellApplication {
-      name = "german-window";
-      runtimeInputs = with pkgs; [ german kitty hyprland jq ];
-      runtimeEnv = theme;
-      text = ''
-        if hyprctl clients -j | jq -e 'any(.class == "german")' >/dev/null; then
-          hyprctl dispatch "hl.dsp.focus({ window = 'class:^(german)$' })"
-        else
-          export GERMAN_WINDOW=1 # it may hide itself while a video plays
-          exec kitty --class german --title German german
-        fi
-      '';
-    })
+    # GERMAN_WINDOW: it may hide itself while a video plays.
+    (window "german" "export GERMAN_WINDOW=1; exec kitty --class german --title German german")
+    (window "artikel" "exec kitty --class artikel --title 'Der Die Das' -o font_size=17 artikel")
   ];
 
   # For the launcher (Super+P).
@@ -51,6 +55,18 @@ in
     settings = {
       Keywords = "deutsch;alemán;video;";
       StartupWMClass = "german";
+    };
+  };
+
+  xdg.desktopEntries.artikel = {
+    name = "Der Die Das";
+    comment = "Three minutes of German genders";
+    exec = "artikel-window";
+    icon = "${../icons/artikel.svg}";
+    categories = [ "Education" "Game" ];
+    settings = {
+      Keywords = "german;artikel;gender;género;";
+      StartupWMClass = "artikel";
     };
   };
 
@@ -73,5 +89,13 @@ in
         center = true,
     })
     hl.bind(mainMod .. " + D", hl.dsp.exec_cmd("german-window"))
+    hl.window_rule({
+        name = "artikel",
+        match = { class = "^(artikel)$" },
+        float = true,
+        size = "1000 640",
+        center = true,
+    })
+    hl.bind(mainMod .. " + SHIFT + D", hl.dsp.exec_cmd("artikel-window"))
   '';
 }

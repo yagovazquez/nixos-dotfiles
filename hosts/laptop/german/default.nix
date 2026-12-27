@@ -23,7 +23,7 @@ python3Packages.buildPythonApplication {
     # The player calls the program back to save words.
     "--set-default" "GERMAN_COMMAND" "${placeholder "out"}/bin/german"
   ];
-  pythonImportsCheck = [ "german.cli" "german.app" "german.session" ];
+  pythonImportsCheck = [ "german.cli" "german.artikel" "german.app" "german.session" ];
 
   meta.mainProgram = "german";
 }

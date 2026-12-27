@@ -9,6 +9,7 @@ dependencies = ["textual", "wordfreq"]
 
 [project.scripts]
 german = "german.cli:main"
+artikel = "german.artikel:main"
 
 [tool.setuptools]
 packages = ["german"]

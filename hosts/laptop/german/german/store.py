@@ -13,6 +13,10 @@ CREATE TABLE IF NOT EXISTS card (
     clip TEXT, created REAL, sent INTEGER NOT NULL DEFAULT 0
 );
 CREATE TABLE IF NOT EXISTS video (id TEXT PRIMARY KEY, title TEXT, duration INTEGER, watched REAL);
+CREATE TABLE IF NOT EXISTS noun (
+    word TEXT PRIMARY KEY, box INTEGER NOT NULL, due TEXT NOT NULL, seen INTEGER NOT NULL, missed INTEGER NOT NULL
+);
+CREATE TABLE IF NOT EXISTS round (id INTEGER PRIMARY KEY, at REAL, score INTEGER, answers INTEGER, correct INTEGER);
 """
 
 
@@ -90,3 +94,18 @@ class Store:
 
     def set_watched(self, video, title, duration):
         self.db.execute("INSERT OR REPLACE INTO video VALUES (?, ?, ?, ?)", (video, title, duration, time.time()))
+
+    def nouns(self):
+        """{noun: (box, due day, times seen, times missed)} for the gender game."""
+        return {word: tuple(row) for word, *row in self.db.execute("SELECT word, box, due, seen, missed FROM noun")}
+
+    def save_noun(self, word, box, due, seen, missed):
+        self.db.execute("INSERT OR REPLACE INTO noun VALUES (?, ?, ?, ?, ?)", (word, box, due, seen, missed))
+
+    def add_round(self, score, answers, correct):
+        self.db.execute(
+            "INSERT INTO round (at, score, answers, correct) VALUES (?, ?, ?, ?)", (time.time(), score, answers, correct)
+        )
+
+    def best_score(self):
+        return self.db.execute("SELECT max(score) FROM round").fetchone()[0] or 0
