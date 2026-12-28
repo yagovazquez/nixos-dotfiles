@@ -57,9 +57,12 @@ in
       search_highlight_color = rgb "base0B";
       link_highlight_color = rgb "base0D";
       synctex_highlight_color = rgb "base0E";
-      # "slit" tints everything except the current line, using the two settings
-      # below. The default, "underline", ignores both.
-      ruler_display_mode = "slit";
+      # Ruler: underline the current line. "slit" instead tints everything
+      # except that line with visual_mark_color, which sioyek also falls back
+      # to when it can't find the line's bounds.
+      ruler_display_mode = "underline";
+      ruler_color = rgb "base0D";
+      ruler_pixel_width = "2";
       visual_mark_color = "${rgb "base02"} 0.3";
       ruler_mode = "1";
     };
