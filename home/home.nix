@@ -31,7 +31,6 @@
 
   # Programs
   home.packages = with pkgs; [
-    pycharm
     zip
     unstablePkgs.claude-code # stable channel lags upstream releases
 	  waybar
