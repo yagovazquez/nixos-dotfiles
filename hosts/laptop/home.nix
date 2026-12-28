@@ -45,8 +45,10 @@
     settings.Keywords = "inglés;shadowing;pronunciation;";
   };
 
-  # Start Sunshine on the PC before opening Moonlight (hosts/pc/remote.nix).
+  # Start Sunshine on the PC before opening Moonlight (hosts/pc/remote.nix), and
+  # stop it when done. While it runs, the PC's monitor is off (virtual screen).
   programs.zsh.shellAliases.empezar = "ssh pc start-sunshine";
+  programs.zsh.shellAliases.terminar = "ssh pc systemctl --user stop sunshine";
 
   # Cursor a bit bigger than the shared default (22) on the new 1920x1080 panel.
   my.hyprland.cursorSize = 28;
