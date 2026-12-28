@@ -29,7 +29,9 @@
         fi
 
         git -C "$repo" push
-        ssh -t pc "cd ~/nix-config && git pull --ff-only && sudo nixos-rebuild $action --flake path:\$HOME/nix-config"
+        # --no-rebase: with pull.rebase on, git refuses to pull over local edits,
+        # and the wallpaper picker leaves hyprpaper.conf edited on the PC.
+        ssh -t pc "cd ~/nix-config && git pull --ff-only --no-rebase && sudo nixos-rebuild $action --flake path:\$HOME/nix-config"
       '';
     })
   ];
