@@ -11,7 +11,7 @@ from textual import events
 from textual.app import App
 from textual.binding import Binding
 from textual.color import Color
-from textual.containers import Horizontal, Vertical, VerticalScroll
+from textual.containers import Container, Horizontal, Vertical, VerticalScroll
 from textual.message import Message
 from textual.screen import ModalScreen, Screen
 from textual.theme import Theme
@@ -80,8 +80,8 @@ class Heatmap(Widget, can_focus=True):
             super().__init__()
             self.day = day
 
-    def __init__(self):
-        super().__init__()
+    def __init__(self, **kwargs):
+        super().__init__(**kwargs)
         self.totals, self.color = {}, "green"
         self.scale = None
         self.cursor = self.today = date.today()
@@ -124,8 +124,9 @@ class Heatmap(Widget, can_focus=True):
         for w in range(weeks):
             first = next((d for d in (start + WEEK * w + DAY * i for i in range(7)) if d.day == 1), None)
             at = self.LEFT + 2 * w
-            if first and at >= free:
-                label = f"{first:%b}" if first.month > 1 else str(first.year)
+            # The last column has room for three letters at most, or not even that.
+            label = str(first.year) if first and first.month == 1 and w < weeks - 1 else f"{first:%b}" if first else ""
+            if first and at >= free and at + len(label) <= self.size.width:
                 header[at:at + len(label)] = label
                 free = at + len(label) + 1
         text = Text("".join(header)[:self.LEFT + 2 * weeks + 1].rstrip() + "\n", style=DIM, no_wrap=True)
@@ -144,7 +145,10 @@ class Heatmap(Widget, can_focus=True):
         return text
 
     def on_click(self, event: events.Click):
-        week, row = (event.x - self.LEFT) // 2, event.y - 1
+        at = event.get_content_offset(self)
+        if at is None:  # on the border
+            return
+        week, row = (at.x - self.LEFT) // 2, at.y - 1
         if 0 <= week < self.weeks and 0 <= row < 7:
             day = self.first_week + WEEK * week + DAY * row
             if day <= self.today:
@@ -379,6 +383,8 @@ class Main(Screen):
         super().__init__()
         self.library, self.store = library, library.store
         self.index = 0
+        self.trackers = []
+        self.blocks = []  # the All view's heatmaps, one per tracker
         self.filter = None  # position of the only activity shown
         self.cards = False
         self.day = self.today = library.today()
@@ -393,6 +399,8 @@ class Main(Screen):
             with Horizontal(id="details"):
                 yield Static(id="day", classes="panel")
                 yield Static(id="week", classes="panel")
+            with Container(id="overview"):
+                yield Static(id="all-day", classes="panel")
         yield Footer()
 
     def on_mount(self):
@@ -410,10 +418,13 @@ class Main(Screen):
         if self.day == self.today:
             self.day = today
         self.today = today
+        on_all = self.tracker is None  # also when the app opens
         self.trackers = self.store.trackers()
         self.views = [self.library.view(t) for t in self.trackers]
-        if sum(t.unit == "min" for t in self.trackers) > 1:
+        if len(self.trackers) > 1:
             self.views.append(self.library.all_view(self.trackers))
+        if on_all:
+            self.index = len(self.trackers)
         for i, t in enumerate(self.trackers):
             if t.id == select:
                 self.index, self.filter = i, None
@@ -437,13 +448,19 @@ class Main(Screen):
             tabs.append(" ")
         self.query_one("#tabs", Static).update(tabs)
         self.refresh_bindings()
-        for selector in ("#year", "#details"):
-            self.query_one(selector).display = bool(self.views)
+        overview = bool(self.views) and self.tracker is None
+        for selector, shown in (("#year", self.tracker), ("#details", self.tracker), ("#overview", overview)):
+            panel = self.query_one(selector)
+            if panel.display != bool(shown):
+                panel.display = bool(shown)
+                self.call_after_refresh(self.draw)  # again once its width is known
         if not self.views:
             self.query_one("#tabs", Static).update(Text(" No trackers yet: press n to create one", DIM))
             return
 
         full = self.views[self.index]
+        if overview:
+            return self.draw_overview(full)
         if self.filter is not None and self.filter >= len(full.series):
             self.filter = None
         view = full if self.filter is None else full.pick(self.filter)
@@ -454,10 +471,37 @@ class Main(Screen):
 
         shown = "everything" if self.filter is None else view.name + (" cards" if view.unit == "cards" else "")
         self.query_one("#year").border_title = Text(f"{full.name} · {shown}")
-        self.query_one(Heatmap).show(totals, colors, view.color, self.day, self.today)
+        self.query_one("#year Heatmap", Heatmap).show(totals, colors, view.color, self.day, self.today)
         self.draw_legend(view, totals)
-        self.draw_day(full)
+        self.draw_day(full, self.query_one("#day", Static))
         self.draw_week(view, totals)
+
+    def draw_overview(self, full):
+        """Every tracker's heatmap in its own block, then the day's split."""
+        grid, day = self.query_one("#overview"), self.query_one("#all-day", Static)
+        while len(self.blocks) < len(self.trackers):
+            self.blocks.append(Heatmap(classes="panel block"))
+            grid.mount(self.blocks[-1], before=day)
+        while len(self.blocks) > len(self.trackers):
+            self.blocks.pop().remove()
+        columns = 2 if self.size.width >= 80 else 1
+        grid.styles.grid_size_columns = columns
+        day.styles.column_span = columns - len(self.trackers) % columns  # the rest of the last row
+
+        for block, view in zip(self.blocks, self.views):
+            totals = view.totals()
+            amount = fmt(totals.get(self.day, 0), view.unit) + (f" of {fmt(view.goal, view.unit)}" if view.goal else "")
+            block.border_title = Text(f"{view.name} · {amount}")
+            block.border_subtitle = Text(self.week_and_streak(view, totals))
+            block.show(totals, scale(view, totals, self.today), view.color, self.day, self.today)
+        self.draw_day(full, day)
+        day.border_subtitle = Text(self.week_and_streak(full, full.totals()))
+
+    def week_and_streak(self, view, totals):
+        monday = self.day - DAY * self.day.weekday()
+        week = sum(totals.get(monday + DAY * i, 0) for i in range(7))
+        streak = streaks(totals, self.today)[0]
+        return f"week {fmt(week, view.unit)} · streak {streak} day{'' if streak == 1 else 's'}"
 
     def draw_legend(self, view, totals):
         text = Text(" " * Heatmap.LEFT + "less ", DIM)
@@ -483,23 +527,26 @@ class Main(Screen):
             text.append(f"\n{' ' * Heatmap.LEFT}{self.library.anki.error}", PALETTE["red"])
         self.query_one("#summary", Static).update(text)
 
-    def draw_day(self, view):
-        panel = self.query_one("#day", Static)
+    def draw_day(self, view, panel):
         panel.border_title = "Today" if self.day == self.today else fmt_day(self.day, self.today)
         total = view.totals().get(self.day, 0)
-        text = Text(fmt(total, view.unit) if total else "Nothing", f"bold {FG}", no_wrap=True, overflow="ellipsis")
+        something = any(s.values.get(self.day) for s in view.series)
+        text = Text(fmt(total, view.unit) if something else "Nothing", f"bold {FG}", no_wrap=True, overflow="ellipsis")
         if view.goal and total:
             text.append(f"  {total / view.goal:.0%} of {fmt(view.goal, view.unit)}", f"not bold {DIM}")
         names = max((len(s.name) for s in view.series), default=0)
-        biggest = max((s.values.get(self.day, 0) for s in view.series), default=0)
+        biggest = max((s.values.get(self.day, 0) for s in view.series if s.unit == view.unit), default=0)
         width = max(4, (panel.content_size.width or 40) - names - 22)
         for i, s in enumerate(view.series):
             value = s.values.get(self.day, 0)
             text.append(f"\n{'›' if i == self.filter else ' '} {s.name:<{names}} ", f"not bold {DIM}")
-            text.append(f"{fmt(value, view.unit) if value else '–':>7} ", f"not bold {FG}")
-            text.append(bar(value, biggest, width), f"not bold {PALETTE[s.color]}")
+            text.append(f"{fmt(value, s.unit) if value else '–':>7} ", f"not bold {FG}")
+            if s.unit == view.unit:
+                text.append(bar(value, biggest, width), f"not bold {PALETTE[s.color]}")
             if n := s.cards.get(self.day):
                 text.append(f" {fmt(n, 'cards')}", f"not bold {DIM}")
+        if self.tracker is None and self.library.anki.error:
+            text.append(f"\n{self.library.anki.error}", f"not bold {PALETTE['red']}")
         panel.update(text)
 
     def draw_week(self, view, totals):
@@ -553,12 +600,16 @@ class Main(Screen):
 
     def action_filter(self, step):
         """Everything → first activity → … → last activity → everything."""
+        if self.views and not self.tracker:
+            return self.notify("Go to one tracker first (tab)")
         if self.views:
             options = [None, *range(len(self.views[self.index].series))]
             self.filter = options[(options.index(self.filter) + step) % len(options)]
             self.draw()
 
     def action_cards(self):
+        if self.views and not self.tracker:
+            return self.notify("Go to one tracker first (tab)")
         series = self.views[self.index].series if self.views else []
         if self.filter is not None and series[self.filter].cards:
             self.cards = not self.cards
@@ -634,13 +685,17 @@ class TrackerApp(App):
     ENABLE_COMMAND_PALETTE = False
     CSS = """
     #tabs { height: 1; margin: 1 1 0 1; }
-    .panel { border: round $panel; border-title-color: $foreground; padding: 0 1; }
+    .panel { border: round $panel; border-title-color: $foreground;
+             border-subtitle-color: $foreground 70%; padding: 0 1; }
     #year { height: auto; max-width: 117; }
     #legend { margin-top: 1; height: auto; }
     #summary { height: auto; }
     #details { height: auto; max-width: 117; }
     #day, #week { width: 1fr; height: 10; }
     #day { height: auto; min-height: 10; }
+    #overview { layout: grid; grid-size: 2; grid-rows: auto; height: auto; max-width: 234; }
+    #overview .block { height: 10; }
+    #all-day { height: auto; min-height: 10; }
     Dialog { align: center middle; background: $background 60%; }
     #dialog { width: 64; max-width: 95%; height: auto; max-height: 95%; border: round $primary;
               padding: 1 2; background: $background; }

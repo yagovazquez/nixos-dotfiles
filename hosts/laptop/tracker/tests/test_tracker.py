@@ -318,6 +318,65 @@ async def test_heatmap_cursor_and_click(store, size):
             assert main.day == heat.last_week - 7 * D + 2 * D
 
 
+@pytest.mark.parametrize("size", [(160, 42), (102, 29), (60, 30), (12, 6)])
+async def test_all_shows_every_heatmap(store, size):
+    store.save_tracker(None, "Uni", ["study"], "min", "blue", 60)
+    store.save_tracker(None, "Sport", ["Running"], "km", "red")
+    german, uni, sport = store.trackers()
+    today = Library(store).today()
+    store.add(german.manual[0], today, 20)
+    store.add(uni.manual[0], today, 30)
+    store.add(sport.manual[0], today, 7)
+    app = TrackerApp(Library(store))
+    async with app.run_test(size=size) as pilot:
+        await pilot.pause()
+        main = app.screen
+        assert main.tracker is None and main.views[main.index].name == "All"  # what it opens on
+        assert main.query_one("#overview").display and not main.query_one("#year").display
+        assert [b.totals for b in main.blocks] == [{today: 20}, {today: 30}, {today: 7}]
+        assert main.views[-1].totals() == {today: 50}  # kilometres aren't minutes
+        day = main.query_one("#all-day").render().plain
+        assert day.startswith("50 min") and "7 km" in day
+
+        await pilot.press("left")
+        assert all(b.cursor == today - 7 * D and b.render().plain.count("[") == 1 for b in main.blocks)
+        if size[0] > 100:
+            assert all(main.region.contains_region(b.region) for b in main.blocks)
+            second = main.blocks[1]
+            offset = (2 + second.LEFT + 2 * (second.weeks - 3), 2)  # inside the border: a Monday
+            await pilot.click(second, offset=offset)
+            assert main.day == second.last_week - 14 * D
+            await pilot.click(second, offset=(20, 0))  # the border isn't a day
+            assert main.day == second.last_week - 14 * D
+
+        await pilot.press("tab")
+        await pilot.pause()
+        assert main.tracker.name == "German" and main.query_one("#year").display
+        await pilot.press("shift+tab")
+        store.delete_tracker(sport)
+        main.reload()
+        await pilot.pause()
+        assert main.tracker is None and len(main.query("#overview Heatmap")) == 2
+        store.delete_tracker(uni)  # one left: nothing to overview
+        main.reload()
+        await pilot.pause()
+        assert main.tracker.name == "German" and not main.query_one("#overview").display
+
+
+@pytest.mark.parametrize("width", [100, 101])
+async def test_month_labels_fit(store, width):
+    app = TrackerApp(Library(store))
+    async with app.run_test(size=(width, 40)) as pilot:
+        await pilot.pause()
+        heat = app.screen.query_one(Heatmap)
+        for day in (date(2026, 12, 28), date(2027, 1, 20)):  # January in the last column, and further in
+            heat.last_week = None
+            heat.show({}, Scale(1, False), "green", day, day)
+            lines = heat.render().plain.split("\n")
+            assert len(lines) == 8 and max(map(len, lines)) <= heat.size.width
+        assert "2027" in lines[0]
+
+
 async def test_no_trackers_left(store):
     store.delete_tracker(store.trackers()[0])
     app = TrackerApp(Library(store))

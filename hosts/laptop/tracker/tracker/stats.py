@@ -22,6 +22,7 @@ class Series:
     color: str
     values: dict[date, float]
     cards: dict[date, int] = field(default_factory=dict)
+    unit: str = "min"
 
 
 @dataclass
@@ -53,11 +54,14 @@ class View:
 
     def by_cards(self):
         s = self.series[0]
-        return View(s.name, "cards", s.color, None, [Series(s.name, s.color, s.cards)])
+        return View(s.name, "cards", s.color, None, [Series(s.name, s.color, s.cards, unit="cards")])
 
     def totals(self):
+        """Per day. In the All view, trackers that don't count minutes stay out of the sum."""
         result = defaultdict(float)
         for s in self.series:
+            if s.unit != self.unit:
+                continue
             for day, value in s.values.items():
                 result[day] += value
         return {day: value for day, value in result.items() if value > 0}
@@ -130,13 +134,13 @@ class Library:
                 minutes, cards = self.anki.per_day(a.config.get("excluded", ()))
                 series.append(Series(a.name, color, minutes, cards))
             else:
-                series.append(Series(a.name, color, self.store.totals(a)))
+                series.append(Series(a.name, color, self.store.totals(a), unit=tracker.unit))
         return View(tracker.name, tracker.unit, tracker.color, tracker.goal, series)
 
     def all_view(self, trackers):
-        """Every tracker that counts minutes, added up."""
+        """One series per tracker."""
         return View("All", "min", COLORS[0], None, [
-            Series(t.name, t.color, self.view(t).totals()) for t in trackers if t.unit == "min"
+            Series(t.name, t.color, self.view(t).totals(), unit=t.unit) for t in trackers
         ])
 
 
