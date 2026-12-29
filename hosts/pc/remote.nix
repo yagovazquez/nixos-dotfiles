@@ -119,6 +119,10 @@ in
       encoder = "nvenc";
     };
   };
+  # Lets Sunshine create PlayStation controllers, with touchpad and motion. Its
+  # udev rule for /dev/uhid only applies once the module is loaded; without it
+  # a DualShock on the laptop reaches the games as an Xbox controller.
+  boot.kernelModules = [ "uhid" ];
   # Keep CUDA's perf boost while streaming (it's off for the rest of the
   # session, ./nvidia.nix): encoder latency matters more than ~20 W here.
   systemd.user.services.sunshine.serviceConfig = {
