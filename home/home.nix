@@ -62,7 +62,7 @@
 
     # File manager and tools
     yazi
-    ueberzugpp poppler ffmpegthumbnailer imagemagick chafa bat jq mediainfo p7zip unzip atool imagemagick          
+    ueberzugpp poppler ffmpegthumbnailer imagemagick chafa bat jq mediainfo p7zip unzip atool
 
     # Compiler toolchain (nvim was asking for c compiler)
     gcc gnumake gdb
