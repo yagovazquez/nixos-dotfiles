@@ -46,7 +46,8 @@ Never change a `stateVersion`. `hardware-configuration.nix` files are generated;
 ## Applying changes
 
 - On the machine itself, run `update`, an alias for `sudo nixos-rebuild switch --flake path:/home/agallas/nix-config`. It picks the config by hostname.
-- From the laptop to the PC, run `deploy-pc [switch|boot|test]`. It refuses to run if the git tree is dirty, then pushes, SSHes to the PC, pulls and rebuilds there, so the PC's packages never land in the laptop's store.
+- From the laptop to the PC, run `deploy-pc [switch|boot|test]`. It refuses to run if the git tree is dirty, then pushes, SSHes to the PC, pulls, copies the startpage and rebuilds there, so the PC's packages never land in the laptop's store.
+- The startpage's `index.html` is gitignored because it has personal links: the laptop's copy is the original and `deploy-pc` overwrites the PC's. Never commit it.
 - `sudo` needs a password, so the user runs these themselves. Claude prepares the change and checks that it evaluates.
 
 Verify before handing over:

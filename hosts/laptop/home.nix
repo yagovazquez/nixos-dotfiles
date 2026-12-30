@@ -31,7 +31,11 @@
         git -C "$repo" push
         # --no-rebase: with pull.rebase on, git refuses to pull over local edits,
         # and the wallpaper picker leaves hyprpaper.conf edited on the PC.
-        ssh -t pc "cd ~/nix-config && git pull --ff-only --no-rebase && sudo nixos-rebuild $action --flake path:\$HOME/nix-config"
+        ssh -t pc "cd ~/nix-config && git pull --ff-only --no-rebase"
+        # The startpage isn't in git (.gitignore), so it goes separately.
+        page=nix-config/home/configs/firefox/startpage/index.html
+        scp -pq "$HOME/$page" "pc:$page"
+        ssh -t pc "cd ~/nix-config && sudo nixos-rebuild $action --flake path:\$HOME/nix-config"
       '';
     })
   ];

@@ -2,6 +2,10 @@
 # a symlink into the nix store, different on every machine and every theme change.
 home/configs/firefox/startpage/_theme.css
 
+# Personal links. The browsers read it straight from disk, and `deploy-pc`
+# (hosts/laptop/home.nix) copies it to the PC.
+home/configs/firefox/startpage/index.html
+
 # Left behind by `nixos-rebuild build`.
 /result
 
