@@ -23,7 +23,7 @@ hosts/pc/      PC only
 ## Highlights
 
 - **Remote builds**: the laptop compiles on the PC over Tailscale when it is on, and falls back to building locally when it isn't.
-- **Game streaming**: Sunshine on the PC streams a virtual screen to the laptop.
+- **Streaming**: Sunshine on the PC streams a virtual screen to the laptop.
 - **[`german`](hosts/laptop/german)**: Python apps for learning German: videos in mpv with subtitles you can look words up in, Anki cards from the saved words, an article game, fill-in-the-gap sentences and detective stories.
 - **[`tracker`](hosts/laptop/tracker)**: a habit tracker for the terminal with heatmaps, written in Python with Textual.
 
