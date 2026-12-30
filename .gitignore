@@ -4,3 +4,6 @@ home/configs/firefox/startpage/_theme.css
 
 # Left behind by `nixos-rebuild build`.
 /result
+
+# Commercial dictionaries: keep them on disk, never in the repo.
+home/.convenience/.stardict/dic/*.dic
