@@ -8,7 +8,7 @@ My NixOS configuration for two machines, a laptop and a desktop PC, in a single 
 | Terminal and shell | kitty, zsh |
 | Editor | Neovim (Lua) |
 | Browsers | Firefox, qutebrowser |
-| Theme | Tokyo Night colours, applied with Stylix |
+| Theme | Custom Tokyo Night colours, applied with Stylix |
 
 ## Structure
 
